@@ -5,9 +5,9 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 基础模块 - version v10.0.9.0
+ * TNT.WebApi 接口文档 | 基础模块 - version v10.0.13.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.12
+ * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
  *
  * OpenAPI version: 3.1.1
  *
@@ -59,6 +59,7 @@ const apiDefinitions = {
   'dynamicMenu.updateDynamicMenu': ['PUT', '/api/Base/DynamicMenus/update'],
   'dynamicMenu.deleteDynamicMenu': ['DELETE', '/api/Base/DynamicMenus/delete'],
   'image.getRemoteImage': ['GET', '/api/Base/Images/getRemote'],
+  'image.remoteImageAsBase64': ['GET', '/api/Base/Images/remoteImageAsBase64'],
   'lbs.geocoderByLocation': ['GET', '/api/Base/Lbs/geocoder/byLocation'],
   'lbs.geocoderGetLocation': ['GET', '/api/Base/Lbs/geocoder/getLocation'],
   'qrcode.getQrcode': ['GET', '/api/Base/Qrcode/get'],

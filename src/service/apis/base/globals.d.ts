@@ -5,9 +5,9 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 基础模块 - version v10.0.9.0
+ * TNT.WebApi 接口文档 | 基础模块 - version v10.0.13.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.12
+ * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
  *
  * OpenAPI version: 3.1.1
  *
@@ -100,14 +100,6 @@ export interface AccessTokenModel {
   expiresIn?: number | string;
   refreshToken?: string;
   refreshTokenExpiresIn?: number | string;
-}
-export interface AddDraftResultJson {
-  media_id?: string | null;
-  errcode?: ReturnCode;
-  errorCodeValue?: number | string;
-  errmsg?: string | null;
-  p2PData?: null;
-  hints?: null;
 }
 export interface AddressComponent {
   address?: string;
@@ -262,29 +254,6 @@ export interface ApiResultOfAccessTokenModel {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfAddDraftResultJson {
-  /**
-   * 响应编号
-   */
-
-  code?: number | string;
-  /**
-   * 响应消息
-   */
-
-  message?: string;
-  data?: null | AddDraftResultJson;
-  /**
-   * 扩展数据
-   */
-
-  extend?: null;
-  /**
-   * 请求是否返回正确
-   */
-
-  isSuccess?: boolean;
-}
 export interface ApiResultOfAddressInfo {
   /**
    * 响应编号
@@ -354,7 +323,7 @@ export interface ApiResultOfApplicationUser {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfArticle {
+export interface ApiResultOfArticleCategoryDto {
   /**
    * 响应编号
    */
@@ -365,7 +334,7 @@ export interface ApiResultOfArticle {
    */
 
   message?: string;
-  data?: null | Article;
+  data?: null | ArticleCategoryDto;
   /**
    * 扩展数据
    */
@@ -377,7 +346,7 @@ export interface ApiResultOfArticle {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfArticleCategory {
+export interface ApiResultOfArticleDraftResult {
   /**
    * 响应编号
    */
@@ -388,7 +357,7 @@ export interface ApiResultOfArticleCategory {
    */
 
   message?: string;
-  data?: null | ArticleCategory;
+  data?: null | ArticleDraftResult;
   /**
    * 扩展数据
    */
@@ -400,7 +369,7 @@ export interface ApiResultOfArticleCategory {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfCarousel {
+export interface ApiResultOfArticleDto {
   /**
    * 响应编号
    */
@@ -411,7 +380,7 @@ export interface ApiResultOfCarousel {
    */
 
   message?: string;
-  data?: null | Carousel;
+  data?: null | ArticleDto;
   /**
    * 扩展数据
    */
@@ -423,7 +392,7 @@ export interface ApiResultOfCarousel {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfDynamicMenu {
+export interface ApiResultOfCarouselDto {
   /**
    * 响应编号
    */
@@ -434,7 +403,7 @@ export interface ApiResultOfDynamicMenu {
    */
 
   message?: string;
-  data?: null | DynamicMenu;
+  data?: null | CarouselDto;
   /**
    * 扩展数据
    */
@@ -446,7 +415,7 @@ export interface ApiResultOfDynamicMenu {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfIEnumerableOfArticleCategory {
+export interface ApiResultOfDynamicMenuDto {
   /**
    * 响应编号
    */
@@ -457,38 +426,7 @@ export interface ApiResultOfIEnumerableOfArticleCategory {
    */
 
   message?: string;
-  /**
-   * 响应数据 T
-   */
-
-  data?: ArticleCategory[] | null;
-  /**
-   * 扩展数据
-   */
-
-  extend?: null;
-  /**
-   * 请求是否返回正确
-   */
-
-  isSuccess?: boolean;
-}
-export interface ApiResultOfIEnumerableOfDynamicMenu {
-  /**
-   * 响应编号
-   */
-
-  code?: number | string;
-  /**
-   * 响应消息
-   */
-
-  message?: string;
-  /**
-   * 响应数据 T
-   */
-
-  data?: DynamicMenu[] | null;
+  data?: null | DynamicMenuDto;
   /**
    * 扩展数据
    */
@@ -543,6 +481,60 @@ export interface ApiResultOfint {
    */
 
   data?: number | string;
+  /**
+   * 扩展数据
+   */
+
+  extend?: null;
+  /**
+   * 请求是否返回正确
+   */
+
+  isSuccess?: boolean;
+}
+export interface ApiResultOfIReadOnlyListOfArticleCategoryDto {
+  /**
+   * 响应编号
+   */
+
+  code?: number | string;
+  /**
+   * 响应消息
+   */
+
+  message?: string;
+  /**
+   * 响应数据 T
+   */
+
+  data?: ArticleCategoryDto[] | null;
+  /**
+   * 扩展数据
+   */
+
+  extend?: null;
+  /**
+   * 请求是否返回正确
+   */
+
+  isSuccess?: boolean;
+}
+export interface ApiResultOfIReadOnlyListOfDynamicMenuDto {
+  /**
+   * 响应编号
+   */
+
+  code?: number | string;
+  /**
+   * 响应消息
+   */
+
+  message?: string;
+  /**
+   * 响应数据 T
+   */
+
+  data?: DynamicMenuDto[] | null;
   /**
    * 扩展数据
    */
@@ -646,7 +638,7 @@ export interface ApiResultOfPageListOfApplicationUser {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfArticle {
+export interface ApiResultOfPageListOfArticleCategoryDto {
   /**
    * 响应编号
    */
@@ -657,7 +649,7 @@ export interface ApiResultOfPageListOfArticle {
    */
 
   message?: string;
-  data?: null | PageListOfArticle;
+  data?: null | PageListOfArticleCategoryDto;
   /**
    * 扩展数据
    */
@@ -669,7 +661,7 @@ export interface ApiResultOfPageListOfArticle {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfArticleCategory {
+export interface ApiResultOfPageListOfArticleDto {
   /**
    * 响应编号
    */
@@ -680,7 +672,7 @@ export interface ApiResultOfPageListOfArticleCategory {
    */
 
   message?: string;
-  data?: null | PageListOfArticleCategory;
+  data?: null | PageListOfArticleDto;
   /**
    * 扩展数据
    */
@@ -692,7 +684,7 @@ export interface ApiResultOfPageListOfArticleCategory {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfCarousel {
+export interface ApiResultOfPageListOfCarouselDto {
   /**
    * 响应编号
    */
@@ -703,7 +695,7 @@ export interface ApiResultOfPageListOfCarousel {
    */
 
   message?: string;
-  data?: null | PageListOfCarousel;
+  data?: null | PageListOfCarouselDto;
   /**
    * 扩展数据
    */
@@ -738,7 +730,7 @@ export interface ApiResultOfPageListOfMenu {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfUserAccount {
+export interface ApiResultOfPageListOfUserAccountDto {
   /**
    * 响应编号
    */
@@ -749,7 +741,7 @@ export interface ApiResultOfPageListOfUserAccount {
    */
 
   message?: string;
-  data?: null | PageListOfUserAccount;
+  data?: null | PageListOfUserAccountDto;
   /**
    * 扩展数据
    */
@@ -761,7 +753,7 @@ export interface ApiResultOfPageListOfUserAccount {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfUserAccountLog {
+export interface ApiResultOfPageListOfUserAccountLogDto {
   /**
    * 响应编号
    */
@@ -772,7 +764,7 @@ export interface ApiResultOfPageListOfUserAccountLog {
    */
 
   message?: string;
-  data?: null | PageListOfUserAccountLog;
+  data?: null | PageListOfUserAccountLogDto;
   /**
    * 扩展数据
    */
@@ -784,7 +776,7 @@ export interface ApiResultOfPageListOfUserAccountLog {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfUserMessage {
+export interface ApiResultOfPageListOfUserMessageDto {
   /**
    * 响应编号
    */
@@ -795,7 +787,7 @@ export interface ApiResultOfPageListOfUserMessage {
    */
 
   message?: string;
-  data?: null | PageListOfUserMessage;
+  data?: null | PageListOfUserMessageDto;
   /**
    * 扩展数据
    */
@@ -807,7 +799,7 @@ export interface ApiResultOfPageListOfUserMessage {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfUserOperateLog {
+export interface ApiResultOfPageListOfUserOperateLogDto {
   /**
    * 响应编号
    */
@@ -818,7 +810,7 @@ export interface ApiResultOfPageListOfUserOperateLog {
    */
 
   message?: string;
-  data?: null | PageListOfUserOperateLog;
+  data?: null | PageListOfUserOperateLogDto;
   /**
    * 扩展数据
    */
@@ -830,7 +822,7 @@ export interface ApiResultOfPageListOfUserOperateLog {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfUserWalletWithdrawOrder {
+export interface ApiResultOfPageListOfUserWalletWithdrawOrderDto {
   /**
    * 响应编号
    */
@@ -841,7 +833,7 @@ export interface ApiResultOfPageListOfUserWalletWithdrawOrder {
    */
 
   message?: string;
-  data?: null | PageListOfUserWalletWithdrawOrder;
+  data?: null | PageListOfUserWalletWithdrawOrderDto;
   /**
    * 扩展数据
    */
@@ -903,7 +895,7 @@ export interface ApiResultOfUpFileUploadResult {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfUserAccount {
+export interface ApiResultOfUserAccountDto {
   /**
    * 响应编号
    */
@@ -914,7 +906,7 @@ export interface ApiResultOfUserAccount {
    */
 
   message?: string;
-  data?: null | UserAccount;
+  data?: null | UserAccountDto;
   /**
    * 扩展数据
    */
@@ -926,7 +918,7 @@ export interface ApiResultOfUserAccount {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfUserAccountLog {
+export interface ApiResultOfUserAccountLogDto {
   /**
    * 响应编号
    */
@@ -937,7 +929,7 @@ export interface ApiResultOfUserAccountLog {
    */
 
   message?: string;
-  data?: null | UserAccountLog;
+  data?: null | UserAccountLogDto;
   /**
    * 扩展数据
    */
@@ -949,7 +941,7 @@ export interface ApiResultOfUserAccountLog {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfUserMessage {
+export interface ApiResultOfUserMessageDto {
   /**
    * 响应编号
    */
@@ -960,7 +952,7 @@ export interface ApiResultOfUserMessage {
    */
 
   message?: string;
-  data?: null | UserMessage;
+  data?: null | UserMessageDto;
   /**
    * 扩展数据
    */
@@ -972,7 +964,7 @@ export interface ApiResultOfUserMessage {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfUserOperateLog {
+export interface ApiResultOfUserOperateLogDto {
   /**
    * 响应编号
    */
@@ -983,7 +975,7 @@ export interface ApiResultOfUserOperateLog {
    */
 
   message?: string;
-  data?: null | UserOperateLog;
+  data?: null | UserOperateLogDto;
   /**
    * 扩展数据
    */
@@ -1018,7 +1010,7 @@ export interface ApiResultOfUserProfileInfo {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfUserWalletWithdrawOrder {
+export interface ApiResultOfUserWalletWithdrawOrderDto {
   /**
    * 响应编号
    */
@@ -1029,7 +1021,7 @@ export interface ApiResultOfUserWalletWithdrawOrder {
    */
 
   message?: string;
-  data?: null | UserWalletWithdrawOrder;
+  data?: null | UserWalletWithdrawOrderDto;
   /**
    * 扩展数据
    */
@@ -1103,47 +1095,59 @@ export interface ApplicationUser {
   lockoutEnabled?: boolean;
   accessFailedCount?: number | string;
 }
-export interface Article {
+export interface ArticleCategoryDto {
+  num?: string;
+  type?: ArticleCategoryType;
+  name?: string;
+  remark?: string;
+  visible?: boolean;
+  parentNum?: string;
+  children?: ArticleCategoryDto[];
+}
+export interface ArticleCategoryMapDto {
+  articleId?: string;
+  categoryNum?: string;
+  category?: null | ArticleCategoryDto;
+}
+export interface ArticleCategoryMapInput {
+  categoryNum?: string;
+}
+export type ArticleCategoryType = number;
+export interface ArticleDraftResult {
+  media_id?: string;
+  errcode?: number | string;
+  errmsg?: string;
+}
+export interface ArticleDto {
   id?: string;
-  title: string;
-  content: string;
+  title?: string;
+  content?: string;
   img?: string;
-  editor: string;
+  editor?: string;
   hits?: number | string;
   agree?: number | string;
   disAgree?: number | string;
   creationDate?: string;
-  tagMaps?: ArticleTagMap[];
-  categoryMaps?: ArticleCategoryMap[];
+  tagMaps?: ArticleTagMapDto[];
+  categoryMaps?: ArticleCategoryMapDto[];
 }
-export interface ArticleCategory {
-  num: string;
-  type?: ArticleCategoryType;
-  name: string;
-  remark?: string;
-  visible?: boolean;
-  parentNum?: string;
-  children?: ArticleCategory[];
-}
-export interface ArticleCategoryMap {
-  articleId: string;
-  categoryNum: string;
-  category?: null | ArticleCategory;
-}
-export type ArticleCategoryType = number;
-export interface ArticleTag {
+export interface ArticleTagDto {
   id?: string;
-  name: string;
+  name?: string;
   count?: number | string;
 }
-export interface ArticleTagMap {
+export interface ArticleTagMapDto {
   articleId?: string;
   tagId?: string;
-  tag?: null | ArticleTag;
+  tag?: null | ArticleTagDto;
 }
-export interface Carousel {
+export interface ArticleTagMapInput {
+  tagId?: string;
+  tagName?: string;
+}
+export interface CarouselDto {
   id?: string;
-  key: string;
+  key?: string;
   items?: string[];
   description?: string;
   creationDate?: string;
@@ -1161,6 +1165,14 @@ export interface ClientRoute {
   redirect?: string;
   meta?: null | ClientRouteMeta;
   children?: ClientRoute[];
+}
+export interface ClientRouteDto {
+  path?: string;
+  name?: string;
+  component?: string;
+  redirect?: string;
+  meta?: null | ClientRouteMeta;
+  children?: ClientRouteDto[];
 }
 export interface ClientRouteMeta {
   title?: string;
@@ -1186,16 +1198,16 @@ export interface CreateModel {
   userName: string;
   password: string;
 }
-export interface DynamicMenu {
+export interface DynamicMenuDto {
   id?: string;
-  path: string;
-  name: string;
-  metaString?: string;
-  meta?: ClientRouteMeta;
-  childrenString?: string;
-  children?: ClientRoute[] | null;
+  path?: string;
+  name?: string;
   component?: string;
   redirect?: string;
+  meta?: null | ClientRouteMeta;
+  children?: ClientRouteDto[];
+  metaString?: string;
+  childrenString?: string;
 }
 export type IFormFile = Blob;
 export interface IUserProfile {
@@ -1272,24 +1284,24 @@ export interface PageListOfApplicationUser {
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfArticle {
-  list?: Article[];
+export interface PageListOfArticleCategoryDto {
+  list?: ArticleCategoryDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfArticleCategory {
-  list?: ArticleCategory[];
+export interface PageListOfArticleDto {
+  list?: ArticleDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfCarousel {
-  list?: Carousel[];
+export interface PageListOfCarouselDto {
+  list?: CarouselDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
@@ -1304,40 +1316,40 @@ export interface PageListOfMenu {
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfUserAccount {
-  list?: UserAccount[];
+export interface PageListOfUserAccountDto {
+  list?: UserAccountDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfUserAccountLog {
-  list?: UserAccountLog[];
+export interface PageListOfUserAccountLogDto {
+  list?: UserAccountLogDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfUserMessage {
-  list?: UserMessage[];
+export interface PageListOfUserMessageDto {
+  list?: UserMessageDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfUserOperateLog {
-  list?: UserOperateLog[];
+export interface PageListOfUserOperateLogDto {
+  list?: UserOperateLogDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfUserWalletWithdrawOrder {
-  list?: UserWalletWithdrawOrder[];
+export interface PageListOfUserWalletWithdrawOrderDto {
+  list?: UserWalletWithdrawOrderDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
@@ -1358,7 +1370,101 @@ export interface ResetPasswordModel {
   userName: string;
   password: string;
 }
-export type ReturnCode = number;
+export interface SaveArticleCategoryRequest {
+  num: string;
+  type?: ArticleCategoryType;
+  name: string;
+  remark?: string;
+  visible?: boolean;
+  parentNum?: string;
+}
+export interface SaveArticleRequest {
+  id?: string;
+  title: string;
+  content: string;
+  img?: string;
+  editor: string;
+  hits?: number | string;
+  agree?: number | string;
+  disAgree?: number | string;
+  creationDate?: string;
+  categoryMaps?: ArticleCategoryMapInput[] | null;
+  tagMaps?: ArticleTagMapInput[] | null;
+}
+export interface SaveCarouselRequest {
+  id?: string;
+  key: string;
+  items?: string[];
+  description?: string;
+  creationDate?: string;
+}
+export interface SaveDynamicMenuRequest {
+  id?: string;
+  path: string;
+  name: string;
+  component?: string;
+  redirect?: string;
+  metaString?: string;
+  childrenString?: string;
+}
+export interface SaveUserAccountLogRequest {
+  id?: string;
+  accountId?: string;
+  asset?: number | string;
+  remainderAsset?: number | string;
+  description?: string;
+  createdAt?: string;
+}
+export interface SaveUserAccountRequest {
+  id?: string;
+  userId?: string;
+  type?: UserAccountType;
+  asset?: number | string;
+  frozenAsset?: number | string;
+  description?: string;
+}
+export interface SaveUserMessageRequest {
+  id?: string;
+  content?: string;
+  pagePath?: string;
+  senderId?: string;
+  senderName?: string;
+  receiverId?: string;
+  isDeleted?: boolean;
+  isReaded?: boolean;
+  createdAt?: string;
+}
+export interface SaveUserOperateLogRequest {
+  id?: string;
+  requestUrl: string;
+  requestMethod?: string;
+  requestBody?: string;
+  requestMilliseconds?: number | string;
+  type?: UserOperateLogType;
+  content?: string;
+  userId?: string;
+  userName?: string;
+  ipAddress: string;
+  ipInfo?: string;
+  adCode?: string;
+  ipLocation?: string;
+  os?: string;
+  ua?: string;
+  creationDate?: string;
+}
+export interface SaveUserWalletWithdrawOrderRequest {
+  id?: string;
+  userId?: string;
+  userName?: string;
+  openId?: string;
+  orderNum?: string;
+  amount?: number | string;
+  wechatOrderNum?: string;
+  packageInfo?: string;
+  status?: UserWalletWithdrawOrderStatusEnum;
+  createdTime?: string;
+  completedTime?: string;
+}
 export interface SetUserRolesModel {
   userId?: string;
   roles?: string[];
@@ -1380,25 +1486,25 @@ export interface UpFileUploadResult {
 
   data?: null;
 }
-export interface UserAccount {
+export interface UserAccountDto {
   id?: string;
-  userId: string;
+  userId?: string;
   type?: UserAccountType;
   asset?: number | string;
   frozenAsset?: number | string;
   description?: string;
 }
-export interface UserAccountLog {
+export interface UserAccountLogDto {
   id?: string;
-  accountId: string;
-  account?: null | UserAccount;
+  accountId?: string;
+  account?: null | UserAccountDto;
   asset?: number | string;
   remainderAsset?: number | string;
   description?: string;
   createdAt?: string;
 }
 export type UserAccountType = number;
-export interface UserMessage {
+export interface UserMessageDto {
   id?: string;
   content?: string;
   pagePath?: string;
@@ -1410,9 +1516,9 @@ export interface UserMessage {
   isReaded?: boolean;
   createdAt?: string;
 }
-export interface UserOperateLog {
+export interface UserOperateLogDto {
   id?: string;
-  requestUrl: string;
+  requestUrl?: string;
   requestMethod?: string;
   requestBody?: string;
   requestMilliseconds?: number | string;
@@ -1420,7 +1526,7 @@ export interface UserOperateLog {
   content?: string;
   userId?: string;
   userName?: string;
-  ipAddress: string;
+  ipAddress?: string;
   ipInfo?: string;
   adCode?: string;
   ipLocation?: string;
@@ -1454,13 +1560,13 @@ export interface UserProfileModel {
   signature?: string;
   date?: string;
 }
-export interface UserWalletWithdrawOrder {
+export interface UserWalletWithdrawOrderDto {
   id?: string;
-  userId: string;
-  userName: string;
-  openId: string;
+  userId?: string;
+  userName?: string;
+  openId?: string;
   orderNum?: string;
-  amount: number | string;
+  amount?: number | string;
   wechatOrderNum?: string;
   packageInfo?: string;
   status?: UserWalletWithdrawOrderStatusEnum;
@@ -1634,16 +1740,16 @@ declare global {
        *     // [items] start
        *     // [items] end
        *     list?: Array<{
-       *       num: string
+       *       num?: string
        *       type?: number
-       *       name: string
+       *       name?: string
        *       remark?: string
        *       visible?: boolean
        *       parentNum?: string
        *       // [items] start
        *       // [cycle] $.data.list.[]
        *       // [items] end
-       *       children?: ArticleCategory[]
+       *       children?: ArticleCategoryDto[]
        *     }>
        *     page?: number | string
        *     pageSize?: number | string
@@ -1659,7 +1765,7 @@ declare global {
        * ```
        */
       getArticleCategoryList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfArticleCategory> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfArticleCategoryDto> & {
           params: {
             /**
              * 上级id
@@ -1690,7 +1796,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfArticleCategory, 'articleCategory.getArticleCategoryList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfArticleCategoryDto, 'articleCategory.getArticleCategoryList', Config>;
       /**
        * ---
        *
@@ -1725,16 +1831,16 @@ declare global {
        *   // [items] end
        *   // [params1] end
        *   data?: Array<{
-       *     num: string
+       *     num?: string
        *     type?: number
-       *     name: string
+       *     name?: string
        *     remark?: string
        *     visible?: boolean
        *     parentNum?: string
        *     // [items] start
        *     // [cycle] $.data.[]
        *     // [items] end
-       *     children?: ArticleCategory[]
+       *     children?: ArticleCategoryDto[]
        *   }> | null
        *   // 扩展数据
        *   extend?: null
@@ -1744,7 +1850,7 @@ declare global {
        * ```
        */
       getArticleCategoryNodeList<
-        Config extends Alova2MethodConfig<ApiResultOfIEnumerableOfArticleCategory> & {
+        Config extends Alova2MethodConfig<ApiResultOfIReadOnlyListOfArticleCategoryDto> & {
           params: {
             pid?: string;
             visible?: string;
@@ -1757,7 +1863,11 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfIEnumerableOfArticleCategory, 'articleCategory.getArticleCategoryNodeList', Config>;
+      ): Alova2Method<
+        ApiResultOfIReadOnlyListOfArticleCategoryDto,
+        'articleCategory.getArticleCategoryNodeList',
+        Config
+      >;
       /**
        * ---
        *
@@ -1787,16 +1897,16 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     num: string
+       *     num?: string
        *     type?: number
-       *     name: string
+       *     name?: string
        *     remark?: string
        *     visible?: boolean
        *     parentNum?: string
        *     // [items] start
        *     // [cycle] $.data
        *     // [items] end
-       *     children?: ArticleCategory[]
+       *     children?: ArticleCategoryDto[]
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -1806,14 +1916,14 @@ declare global {
        * ```
        */
       getArticleCategory<
-        Config extends Alova2MethodConfig<ApiResultOfArticleCategory> & {
+        Config extends Alova2MethodConfig<ApiResultOfArticleCategoryDto> & {
           params: {
             num?: string;
           };
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticleCategory, 'articleCategory.getArticleCategory', Config>;
+      ): Alova2Method<ApiResultOfArticleCategoryDto, 'articleCategory.getArticleCategory', Config>;
       /**
        * ---
        *
@@ -1832,10 +1942,6 @@ declare global {
        *   remark?: string
        *   visible?: boolean
        *   parentNum?: string
-       *   // [items] start
-       *   // [cycle] $
-       *   // [items] end
-       *   children?: ArticleCategory[]
        * }
        * ```
        *
@@ -1852,16 +1958,16 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     num: string
+       *     num?: string
        *     type?: number
-       *     name: string
+       *     name?: string
        *     remark?: string
        *     visible?: boolean
        *     parentNum?: string
        *     // [items] start
        *     // [cycle] $.data
        *     // [items] end
-       *     children?: ArticleCategory[]
+       *     children?: ArticleCategoryDto[]
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -1871,12 +1977,12 @@ declare global {
        * ```
        */
       createArticleCategory<
-        Config extends Alova2MethodConfig<ApiResultOfArticleCategory> & {
-          data: ArticleCategory;
+        Config extends Alova2MethodConfig<ApiResultOfArticleCategoryDto> & {
+          data: SaveArticleCategoryRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticleCategory, 'articleCategory.createArticleCategory', Config>;
+      ): Alova2Method<ApiResultOfArticleCategoryDto, 'articleCategory.createArticleCategory', Config>;
       /**
        * ---
        *
@@ -1895,10 +2001,6 @@ declare global {
        *   remark?: string
        *   visible?: boolean
        *   parentNum?: string
-       *   // [items] start
-       *   // [cycle] $
-       *   // [items] end
-       *   children?: ArticleCategory[]
        * }
        * ```
        *
@@ -1915,16 +2017,16 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     num: string
+       *     num?: string
        *     type?: number
-       *     name: string
+       *     name?: string
        *     remark?: string
        *     visible?: boolean
        *     parentNum?: string
        *     // [items] start
        *     // [cycle] $.data
        *     // [items] end
-       *     children?: ArticleCategory[]
+       *     children?: ArticleCategoryDto[]
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -1934,12 +2036,12 @@ declare global {
        * ```
        */
       updateArticleCategory<
-        Config extends Alova2MethodConfig<ApiResultOfArticleCategory> & {
-          data: ArticleCategory;
+        Config extends Alova2MethodConfig<ApiResultOfArticleCategoryDto> & {
+          data: SaveArticleCategoryRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticleCategory, 'articleCategory.updateArticleCategory', Config>;
+      ): Alova2Method<ApiResultOfArticleCategoryDto, 'articleCategory.updateArticleCategory', Config>;
       /**
        * ---
        *
@@ -1969,16 +2071,16 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     num: string
+       *     num?: string
        *     type?: number
-       *     name: string
+       *     name?: string
        *     remark?: string
        *     visible?: boolean
        *     parentNum?: string
        *     // [items] start
        *     // [cycle] $.data
        *     // [items] end
-       *     children?: ArticleCategory[]
+       *     children?: ArticleCategoryDto[]
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -1988,14 +2090,14 @@ declare global {
        * ```
        */
       deleteArticleCategory<
-        Config extends Alova2MethodConfig<ApiResultOfArticleCategory> & {
+        Config extends Alova2MethodConfig<ApiResultOfArticleCategoryDto> & {
           params: {
             num?: string;
           };
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticleCategory, 'articleCategory.deleteArticleCategory', Config>;
+      ): Alova2Method<ApiResultOfArticleCategoryDto, 'articleCategory.deleteArticleCategory', Config>;
       /**
        * ---
        *
@@ -2083,10 +2185,10 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       title: string
-       *       content: string
+       *       title?: string
+       *       content?: string
        *       img?: string
-       *       editor: string
+       *       editor?: string
        *       hits?: number | string
        *       agree?: number | string
        *       disAgree?: number | string
@@ -2098,26 +2200,26 @@ declare global {
        *         tagId?: string
        *         tag?: null | {
        *           id?: string
-       *           name: string
+       *           name?: string
        *           count?: number | string
        *         }
        *       }>
        *       // [items] start
        *       // [items] end
        *       categoryMaps?: Array<{
-       *         articleId: string
-       *         categoryNum: string
+       *         articleId?: string
+       *         categoryNum?: string
        *         category?: null | {
-       *           num: string
+       *           num?: string
        *           type?: number
-       *           name: string
+       *           name?: string
        *           remark?: string
        *           visible?: boolean
        *           parentNum?: string
        *           // [items] start
        *           // [cycle] $.data.list.[].categoryMaps.[].category
        *           // [items] end
-       *           children?: ArticleCategory[]
+       *           children?: ArticleCategoryDto[]
        *         }
        *       }>
        *     }>
@@ -2135,7 +2237,7 @@ declare global {
        * ```
        */
       getArticleList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfArticle> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfArticleDto> & {
           params: {
             /**
              * 文章分类
@@ -2176,7 +2278,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfArticle, 'article.getArticleList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfArticleDto, 'article.getArticleList', Config>;
       /**
        * ---
        *
@@ -2208,10 +2310,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     title: string
-       *     content: string
+       *     title?: string
+       *     content?: string
        *     img?: string
-       *     editor: string
+       *     editor?: string
        *     hits?: number | string
        *     agree?: number | string
        *     disAgree?: number | string
@@ -2223,26 +2325,26 @@ declare global {
        *       tagId?: string
        *       tag?: null | {
        *         id?: string
-       *         name: string
+       *         name?: string
        *         count?: number | string
        *       }
        *     }>
        *     // [items] start
        *     // [items] end
        *     categoryMaps?: Array<{
-       *       articleId: string
-       *       categoryNum: string
+       *       articleId?: string
+       *       categoryNum?: string
        *       category?: null | {
-       *         num: string
+       *         num?: string
        *         type?: number
-       *         name: string
+       *         name?: string
        *         remark?: string
        *         visible?: boolean
        *         parentNum?: string
        *         // [items] start
        *         // [cycle] $.data.categoryMaps.[].category
        *         // [items] end
-       *         children?: ArticleCategory[]
+       *         children?: ArticleCategoryDto[]
        *       }
        *     }>
        *   }
@@ -2254,7 +2356,7 @@ declare global {
        * ```
        */
       getArticle<
-        Config extends Alova2MethodConfig<ApiResultOfArticle> & {
+        Config extends Alova2MethodConfig<ApiResultOfArticleDto> & {
           params: {
             /**
              * 文章id
@@ -2265,7 +2367,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticle, 'article.getArticle', Config>;
+      ): Alova2Method<ApiResultOfArticleDto, 'article.getArticle', Config>;
       /**
        * ---
        *
@@ -2287,35 +2389,21 @@ declare global {
        *   agree?: number | string
        *   disAgree?: number | string
        *   creationDate?: string
+       *   // [params1] start
        *   // [items] start
        *   // [items] end
-       *   tagMaps?: Array<{
-       *     articleId?: string
-       *     tagId?: string
-       *     tag?: null | {
-       *       id?: string
-       *       name: string
-       *       count?: number | string
-       *     }
-       *   }>
-       *   // [items] start
-       *   // [items] end
+       *   // [params1] end
        *   categoryMaps?: Array<{
-       *     articleId: string
-       *     categoryNum: string
-       *     category?: null | {
-       *       num: string
-       *       type?: number
-       *       name: string
-       *       remark?: string
-       *       visible?: boolean
-       *       parentNum?: string
-       *       // [items] start
-       *       // [cycle] $.categoryMaps.[].category
-       *       // [items] end
-       *       children?: ArticleCategory[]
-       *     }
-       *   }>
+       *     categoryNum?: string
+       *   }> | null
+       *   // [params1] start
+       *   // [items] start
+       *   // [items] end
+       *   // [params1] end
+       *   tagMaps?: Array<{
+       *     tagId?: string
+       *     tagName?: string
+       *   }> | null
        * }
        * ```
        *
@@ -2333,10 +2421,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     title: string
-       *     content: string
+       *     title?: string
+       *     content?: string
        *     img?: string
-       *     editor: string
+       *     editor?: string
        *     hits?: number | string
        *     agree?: number | string
        *     disAgree?: number | string
@@ -2348,26 +2436,26 @@ declare global {
        *       tagId?: string
        *       tag?: null | {
        *         id?: string
-       *         name: string
+       *         name?: string
        *         count?: number | string
        *       }
        *     }>
        *     // [items] start
        *     // [items] end
        *     categoryMaps?: Array<{
-       *       articleId: string
-       *       categoryNum: string
+       *       articleId?: string
+       *       categoryNum?: string
        *       category?: null | {
-       *         num: string
+       *         num?: string
        *         type?: number
-       *         name: string
+       *         name?: string
        *         remark?: string
        *         visible?: boolean
        *         parentNum?: string
        *         // [items] start
        *         // [cycle] $.data.categoryMaps.[].category
        *         // [items] end
-       *         children?: ArticleCategory[]
+       *         children?: ArticleCategoryDto[]
        *       }
        *     }>
        *   }
@@ -2379,12 +2467,12 @@ declare global {
        * ```
        */
       createArticle<
-        Config extends Alova2MethodConfig<ApiResultOfArticle> & {
-          data: Article;
+        Config extends Alova2MethodConfig<ApiResultOfArticleDto> & {
+          data: SaveArticleRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticle, 'article.createArticle', Config>;
+      ): Alova2Method<ApiResultOfArticleDto, 'article.createArticle', Config>;
       /**
        * ---
        *
@@ -2406,35 +2494,21 @@ declare global {
        *   agree?: number | string
        *   disAgree?: number | string
        *   creationDate?: string
+       *   // [params1] start
        *   // [items] start
        *   // [items] end
-       *   tagMaps?: Array<{
-       *     articleId?: string
-       *     tagId?: string
-       *     tag?: null | {
-       *       id?: string
-       *       name: string
-       *       count?: number | string
-       *     }
-       *   }>
-       *   // [items] start
-       *   // [items] end
+       *   // [params1] end
        *   categoryMaps?: Array<{
-       *     articleId: string
-       *     categoryNum: string
-       *     category?: null | {
-       *       num: string
-       *       type?: number
-       *       name: string
-       *       remark?: string
-       *       visible?: boolean
-       *       parentNum?: string
-       *       // [items] start
-       *       // [cycle] $.categoryMaps.[].category
-       *       // [items] end
-       *       children?: ArticleCategory[]
-       *     }
-       *   }>
+       *     categoryNum?: string
+       *   }> | null
+       *   // [params1] start
+       *   // [items] start
+       *   // [items] end
+       *   // [params1] end
+       *   tagMaps?: Array<{
+       *     tagId?: string
+       *     tagName?: string
+       *   }> | null
        * }
        * ```
        *
@@ -2452,10 +2526,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     title: string
-       *     content: string
+       *     title?: string
+       *     content?: string
        *     img?: string
-       *     editor: string
+       *     editor?: string
        *     hits?: number | string
        *     agree?: number | string
        *     disAgree?: number | string
@@ -2467,26 +2541,26 @@ declare global {
        *       tagId?: string
        *       tag?: null | {
        *         id?: string
-       *         name: string
+       *         name?: string
        *         count?: number | string
        *       }
        *     }>
        *     // [items] start
        *     // [items] end
        *     categoryMaps?: Array<{
-       *       articleId: string
-       *       categoryNum: string
+       *       articleId?: string
+       *       categoryNum?: string
        *       category?: null | {
-       *         num: string
+       *         num?: string
        *         type?: number
-       *         name: string
+       *         name?: string
        *         remark?: string
        *         visible?: boolean
        *         parentNum?: string
        *         // [items] start
        *         // [cycle] $.data.categoryMaps.[].category
        *         // [items] end
-       *         children?: ArticleCategory[]
+       *         children?: ArticleCategoryDto[]
        *       }
        *     }>
        *   }
@@ -2498,12 +2572,12 @@ declare global {
        * ```
        */
       updateArticle<
-        Config extends Alova2MethodConfig<ApiResultOfArticle> & {
-          data: Article;
+        Config extends Alova2MethodConfig<ApiResultOfArticleDto> & {
+          data: SaveArticleRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticle, 'article.updateArticle', Config>;
+      ): Alova2Method<ApiResultOfArticleDto, 'article.updateArticle', Config>;
       /**
        * ---
        *
@@ -2535,10 +2609,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     title: string
-       *     content: string
+       *     title?: string
+       *     content?: string
        *     img?: string
-       *     editor: string
+       *     editor?: string
        *     hits?: number | string
        *     agree?: number | string
        *     disAgree?: number | string
@@ -2550,26 +2624,26 @@ declare global {
        *       tagId?: string
        *       tag?: null | {
        *         id?: string
-       *         name: string
+       *         name?: string
        *         count?: number | string
        *       }
        *     }>
        *     // [items] start
        *     // [items] end
        *     categoryMaps?: Array<{
-       *       articleId: string
-       *       categoryNum: string
+       *       articleId?: string
+       *       categoryNum?: string
        *       category?: null | {
-       *         num: string
+       *         num?: string
        *         type?: number
-       *         name: string
+       *         name?: string
        *         remark?: string
        *         visible?: boolean
        *         parentNum?: string
        *         // [items] start
        *         // [cycle] $.data.categoryMaps.[].category
        *         // [items] end
-       *         children?: ArticleCategory[]
+       *         children?: ArticleCategoryDto[]
        *       }
        *     }>
        *   }
@@ -2581,7 +2655,7 @@ declare global {
        * ```
        */
       deleteArticle<
-        Config extends Alova2MethodConfig<ApiResultOfArticle> & {
+        Config extends Alova2MethodConfig<ApiResultOfArticleDto> & {
           params: {
             /**
              * 文章id
@@ -2592,7 +2666,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfArticle, 'article.deleteArticle', Config>;
+      ): Alova2Method<ApiResultOfArticleDto, 'article.deleteArticle', Config>;
       /**
        * ---
        *
@@ -2669,12 +2743,9 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     media_id?: string | null
-       *     errcode?: number
-       *     errorCodeValue?: number | string
-       *     errmsg?: string | null
-       *     p2PData?: null
-       *     hints?: null
+       *     media_id?: string
+       *     errcode?: number | string
+       *     errmsg?: string
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -2684,7 +2755,7 @@ declare global {
        * ```
        */
       publishArticleToDraft<
-        Config extends Alova2MethodConfig<ApiResultOfAddDraftResultJson> & {
+        Config extends Alova2MethodConfig<ApiResultOfArticleDraftResult> & {
           params: {
             /**
              * 是否发布，默认 true
@@ -2696,7 +2767,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAddDraftResultJson, 'article.publishArticleToDraft', Config>;
+      ): Alova2Method<ApiResultOfArticleDraftResult, 'article.publishArticleToDraft', Config>;
     };
     auth: {
       /**
@@ -3016,7 +3087,9 @@ declare global {
        * **Query Parameters**
        * ```ts
        * type QueryParameters = {
+       *   // 接收验证码的电子邮箱
        *   email?: string
+       *   // 邮件模板模块名称
        *   module?: string
        * }
        * ```
@@ -3042,7 +3115,15 @@ declare global {
       sendEmail<
         Config extends Alova2MethodConfig<ApiResult> & {
           params: {
+            /**
+             * 接收验证码的电子邮箱
+             */
+
             email?: string;
+            /**
+             * 邮件模板模块名称
+             */
+
             module?: string;
           };
         }
@@ -3191,7 +3272,7 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       key: string
+       *       key?: string
        *       // [items] start
        *       // [items] end
        *       items?: string[]
@@ -3212,7 +3293,7 @@ declare global {
        * ```
        */
       getCarouselList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfCarousel> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfCarouselDto> & {
           params: {
             /**
              * key 值
@@ -3233,7 +3314,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfCarousel, 'carousel.getCarouselList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfCarouselDto, 'carousel.getCarouselList', Config>;
       /**
        * ---
        *
@@ -3265,7 +3346,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     key: string
+       *     key?: string
        *     // [items] start
        *     // [items] end
        *     items?: string[]
@@ -3280,7 +3361,7 @@ declare global {
        * ```
        */
       getCarousel<
-        Config extends Alova2MethodConfig<ApiResultOfCarousel> & {
+        Config extends Alova2MethodConfig<ApiResultOfCarouselDto> & {
           params: {
             /**
              * 轮播图id
@@ -3291,7 +3372,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfCarousel, 'carousel.getCarousel', Config>;
+      ): Alova2Method<ApiResultOfCarouselDto, 'carousel.getCarousel', Config>;
       /**
        * ---
        *
@@ -3323,7 +3404,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     key: string
+       *     key?: string
        *     // [items] start
        *     // [items] end
        *     items?: string[]
@@ -3338,7 +3419,7 @@ declare global {
        * ```
        */
       getCarouselByKey<
-        Config extends Alova2MethodConfig<ApiResultOfCarousel> & {
+        Config extends Alova2MethodConfig<ApiResultOfCarouselDto> & {
           params: {
             /**
              * 轮播图key
@@ -3349,7 +3430,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfCarousel, 'carousel.getCarouselByKey', Config>;
+      ): Alova2Method<ApiResultOfCarouselDto, 'carousel.getCarouselByKey', Config>;
       /**
        * ---
        *
@@ -3386,7 +3467,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     key: string
+       *     key?: string
        *     // [items] start
        *     // [items] end
        *     items?: string[]
@@ -3401,12 +3482,12 @@ declare global {
        * ```
        */
       createCarousel<
-        Config extends Alova2MethodConfig<ApiResultOfCarousel> & {
-          data: Carousel;
+        Config extends Alova2MethodConfig<ApiResultOfCarouselDto> & {
+          data: SaveCarouselRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfCarousel, 'carousel.createCarousel', Config>;
+      ): Alova2Method<ApiResultOfCarouselDto, 'carousel.createCarousel', Config>;
       /**
        * ---
        *
@@ -3443,7 +3524,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     key: string
+       *     key?: string
        *     // [items] start
        *     // [items] end
        *     items?: string[]
@@ -3458,12 +3539,12 @@ declare global {
        * ```
        */
       updateCarousel<
-        Config extends Alova2MethodConfig<ApiResultOfCarousel> & {
-          data: Carousel;
+        Config extends Alova2MethodConfig<ApiResultOfCarouselDto> & {
+          data: SaveCarouselRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfCarousel, 'carousel.updateCarousel', Config>;
+      ): Alova2Method<ApiResultOfCarouselDto, 'carousel.updateCarousel', Config>;
       /**
        * ---
        *
@@ -3495,7 +3576,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     key: string
+       *     key?: string
        *     // [items] start
        *     // [items] end
        *     items?: string[]
@@ -3510,7 +3591,7 @@ declare global {
        * ```
        */
       deleteCarousel<
-        Config extends Alova2MethodConfig<ApiResultOfCarousel> & {
+        Config extends Alova2MethodConfig<ApiResultOfCarouselDto> & {
           params: {
             /**
              * 轮播图id
@@ -3521,7 +3602,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfCarousel, 'carousel.deleteCarousel', Config>;
+      ): Alova2Method<ApiResultOfCarouselDto, 'carousel.deleteCarousel', Config>;
     };
     dynamicMenu: {
       /**
@@ -3557,10 +3638,11 @@ declare global {
        *   // [params1] end
        *   data?: Array<{
        *     id?: string
-       *     path: string
-       *     name: string
-       *     metaString?: string
-       *     meta?: {
+       *     path?: string
+       *     name?: string
+       *     component?: string
+       *     redirect?: string
+       *     meta?: null | {
        *       title?: string
        *       icon?: string
        *       expanded?: boolean
@@ -3570,11 +3652,8 @@ declare global {
        *       single?: boolean
        *       frameSrc?: string
        *     }
-       *     childrenString?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
        *     children?: Array<{
        *       path?: string
        *       name?: string
@@ -3593,10 +3672,10 @@ declare global {
        *       // [items] start
        *       // [cycle] $.data.[].children.[]
        *       // [items] end
-       *       children?: ClientRoute[]
-       *     }> | null
-       *     component?: string
-       *     redirect?: string
+       *       children?: ClientRouteDto[]
+       *     }>
+       *     metaString?: string
+       *     childrenString?: string
        *   }> | null
        *   // 扩展数据
        *   extend?: null
@@ -3606,7 +3685,7 @@ declare global {
        * ```
        */
       getDynamicMenuList<
-        Config extends Alova2MethodConfig<ApiResultOfIEnumerableOfDynamicMenu> & {
+        Config extends Alova2MethodConfig<ApiResultOfIReadOnlyListOfDynamicMenuDto> & {
           params: {
             /**
              * 关键词
@@ -3617,7 +3696,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfIEnumerableOfDynamicMenu, 'dynamicMenu.getDynamicMenuList', Config>;
+      ): Alova2Method<ApiResultOfIReadOnlyListOfDynamicMenuDto, 'dynamicMenu.getDynamicMenuList', Config>;
       /**
        * ---
        *
@@ -3649,10 +3728,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     path: string
-       *     name: string
-       *     metaString?: string
-       *     meta?: {
+       *     path?: string
+       *     name?: string
+       *     component?: string
+       *     redirect?: string
+       *     meta?: null | {
        *       title?: string
        *       icon?: string
        *       expanded?: boolean
@@ -3662,11 +3742,8 @@ declare global {
        *       single?: boolean
        *       frameSrc?: string
        *     }
-       *     childrenString?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
        *     children?: Array<{
        *       path?: string
        *       name?: string
@@ -3685,10 +3762,10 @@ declare global {
        *       // [items] start
        *       // [cycle] $.data.children.[]
        *       // [items] end
-       *       children?: ClientRoute[]
-       *     }> | null
-       *     component?: string
-       *     redirect?: string
+       *       children?: ClientRouteDto[]
+       *     }>
+       *     metaString?: string
+       *     childrenString?: string
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -3698,7 +3775,7 @@ declare global {
        * ```
        */
       getDynamicMenu<
-        Config extends Alova2MethodConfig<ApiResultOfDynamicMenu> & {
+        Config extends Alova2MethodConfig<ApiResultOfDynamicMenuDto> & {
           params: {
             /**
              * 动态菜单id
@@ -3709,7 +3786,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfDynamicMenu, 'dynamicMenu.getDynamicMenu', Config>;
+      ): Alova2Method<ApiResultOfDynamicMenuDto, 'dynamicMenu.getDynamicMenu', Config>;
       /**
        * ---
        *
@@ -3725,44 +3802,10 @@ declare global {
        *   id?: string
        *   path: string
        *   name: string
-       *   metaString?: string
-       *   meta?: {
-       *     title?: string
-       *     icon?: string
-       *     expanded?: boolean
-       *     orderNo?: number | string
-       *     hidden?: boolean
-       *     hiddenBreadcrumb?: boolean
-       *     single?: boolean
-       *     frameSrc?: string
-       *   }
-       *   childrenString?: string
-       *   // [params1] start
-       *   // [items] start
-       *   // [items] end
-       *   // [params1] end
-       *   children?: Array<{
-       *     path?: string
-       *     name?: string
-       *     component?: string
-       *     redirect?: string
-       *     meta?: null | {
-       *       title?: string
-       *       icon?: string
-       *       expanded?: boolean
-       *       orderNo?: number | string
-       *       hidden?: boolean
-       *       hiddenBreadcrumb?: boolean
-       *       single?: boolean
-       *       frameSrc?: string
-       *     }
-       *     // [items] start
-       *     // [cycle] $.children.[]
-       *     // [items] end
-       *     children?: ClientRoute[]
-       *   }> | null
        *   component?: string
        *   redirect?: string
+       *   metaString?: string
+       *   childrenString?: string
        * }
        * ```
        *
@@ -3780,10 +3823,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     path: string
-       *     name: string
-       *     metaString?: string
-       *     meta?: {
+       *     path?: string
+       *     name?: string
+       *     component?: string
+       *     redirect?: string
+       *     meta?: null | {
        *       title?: string
        *       icon?: string
        *       expanded?: boolean
@@ -3793,11 +3837,8 @@ declare global {
        *       single?: boolean
        *       frameSrc?: string
        *     }
-       *     childrenString?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
        *     children?: Array<{
        *       path?: string
        *       name?: string
@@ -3816,10 +3857,10 @@ declare global {
        *       // [items] start
        *       // [cycle] $.data.children.[]
        *       // [items] end
-       *       children?: ClientRoute[]
-       *     }> | null
-       *     component?: string
-       *     redirect?: string
+       *       children?: ClientRouteDto[]
+       *     }>
+       *     metaString?: string
+       *     childrenString?: string
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -3829,12 +3870,12 @@ declare global {
        * ```
        */
       createDynamicMenu<
-        Config extends Alova2MethodConfig<ApiResultOfDynamicMenu> & {
-          data: DynamicMenu;
+        Config extends Alova2MethodConfig<ApiResultOfDynamicMenuDto> & {
+          data: SaveDynamicMenuRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfDynamicMenu, 'dynamicMenu.createDynamicMenu', Config>;
+      ): Alova2Method<ApiResultOfDynamicMenuDto, 'dynamicMenu.createDynamicMenu', Config>;
       /**
        * ---
        *
@@ -3850,44 +3891,10 @@ declare global {
        *   id?: string
        *   path: string
        *   name: string
-       *   metaString?: string
-       *   meta?: {
-       *     title?: string
-       *     icon?: string
-       *     expanded?: boolean
-       *     orderNo?: number | string
-       *     hidden?: boolean
-       *     hiddenBreadcrumb?: boolean
-       *     single?: boolean
-       *     frameSrc?: string
-       *   }
-       *   childrenString?: string
-       *   // [params1] start
-       *   // [items] start
-       *   // [items] end
-       *   // [params1] end
-       *   children?: Array<{
-       *     path?: string
-       *     name?: string
-       *     component?: string
-       *     redirect?: string
-       *     meta?: null | {
-       *       title?: string
-       *       icon?: string
-       *       expanded?: boolean
-       *       orderNo?: number | string
-       *       hidden?: boolean
-       *       hiddenBreadcrumb?: boolean
-       *       single?: boolean
-       *       frameSrc?: string
-       *     }
-       *     // [items] start
-       *     // [cycle] $.children.[]
-       *     // [items] end
-       *     children?: ClientRoute[]
-       *   }> | null
        *   component?: string
        *   redirect?: string
+       *   metaString?: string
+       *   childrenString?: string
        * }
        * ```
        *
@@ -3905,10 +3912,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     path: string
-       *     name: string
-       *     metaString?: string
-       *     meta?: {
+       *     path?: string
+       *     name?: string
+       *     component?: string
+       *     redirect?: string
+       *     meta?: null | {
        *       title?: string
        *       icon?: string
        *       expanded?: boolean
@@ -3918,11 +3926,8 @@ declare global {
        *       single?: boolean
        *       frameSrc?: string
        *     }
-       *     childrenString?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
        *     children?: Array<{
        *       path?: string
        *       name?: string
@@ -3941,10 +3946,10 @@ declare global {
        *       // [items] start
        *       // [cycle] $.data.children.[]
        *       // [items] end
-       *       children?: ClientRoute[]
-       *     }> | null
-       *     component?: string
-       *     redirect?: string
+       *       children?: ClientRouteDto[]
+       *     }>
+       *     metaString?: string
+       *     childrenString?: string
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -3954,12 +3959,12 @@ declare global {
        * ```
        */
       updateDynamicMenu<
-        Config extends Alova2MethodConfig<ApiResultOfDynamicMenu> & {
-          data: DynamicMenu;
+        Config extends Alova2MethodConfig<ApiResultOfDynamicMenuDto> & {
+          data: SaveDynamicMenuRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfDynamicMenu, 'dynamicMenu.updateDynamicMenu', Config>;
+      ): Alova2Method<ApiResultOfDynamicMenuDto, 'dynamicMenu.updateDynamicMenu', Config>;
       /**
        * ---
        *
@@ -3991,10 +3996,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     path: string
-       *     name: string
-       *     metaString?: string
-       *     meta?: {
+       *     path?: string
+       *     name?: string
+       *     component?: string
+       *     redirect?: string
+       *     meta?: null | {
        *       title?: string
        *       icon?: string
        *       expanded?: boolean
@@ -4004,11 +4010,8 @@ declare global {
        *       single?: boolean
        *       frameSrc?: string
        *     }
-       *     childrenString?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
        *     children?: Array<{
        *       path?: string
        *       name?: string
@@ -4027,10 +4030,10 @@ declare global {
        *       // [items] start
        *       // [cycle] $.data.children.[]
        *       // [items] end
-       *       children?: ClientRoute[]
-       *     }> | null
-       *     component?: string
-       *     redirect?: string
+       *       children?: ClientRouteDto[]
+       *     }>
+       *     metaString?: string
+       *     childrenString?: string
        *   }
        *   // 扩展数据
        *   extend?: null
@@ -4040,7 +4043,7 @@ declare global {
        * ```
        */
       deleteDynamicMenu<
-        Config extends Alova2MethodConfig<ApiResultOfDynamicMenu> & {
+        Config extends Alova2MethodConfig<ApiResultOfDynamicMenuDto> & {
           params: {
             /**
              * 动态菜单id
@@ -4051,7 +4054,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfDynamicMenu, 'dynamicMenu.deleteDynamicMenu', Config>;
+      ): Alova2Method<ApiResultOfDynamicMenuDto, 'dynamicMenu.deleteDynamicMenu', Config>;
     };
     image: {
       /**
@@ -4098,6 +4101,43 @@ declare global {
       >(
         config: Config
       ): Alova2Method<null, 'image.getRemoteImage', Config>;
+      /**
+       * ---
+       *
+       * [GET] 转换成base64字符串
+       *
+       * **path:** /api/Base/Images/remoteImageAsBase64
+       *
+       * ---
+       *
+       * **Query Parameters**
+       * ```ts
+       * type QueryParameters = {
+       *   // 远程图像url
+       *   remoteUrl?: string
+       * }
+       * ```
+       *
+       * ---
+       *
+       * **Response**
+       * ```ts
+       * type Response = string
+       * ```
+       */
+      remoteImageAsBase64<
+        Config extends Alova2MethodConfig<string> & {
+          params: {
+            /**
+             * 远程图像url
+             */
+
+            remoteUrl?: string;
+          };
+        }
+      >(
+        config: Config
+      ): Alova2Method<string, 'image.remoteImageAsBase64', Config>;
     };
     lbs: {
       /**
@@ -4967,10 +5007,10 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       accountId: string
+       *       accountId?: string
        *       account?: null | {
        *         id?: string
-       *         userId: string
+       *         userId?: string
        *         type?: number
        *         asset?: number | string
        *         frozenAsset?: number | string
@@ -4995,7 +5035,7 @@ declare global {
        * ```
        */
       getUserAccountLogList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserAccountLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserAccountLogDto> & {
           params: {
             accountId?: string;
             startTime?: string;
@@ -5019,7 +5059,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfUserAccountLog, 'userAccountLog.getUserAccountLogList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfUserAccountLogDto, 'userAccountLog.getUserAccountLogList', Config>;
       /**
        * ---
        *
@@ -5051,10 +5091,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     accountId: string
+       *     accountId?: string
        *     account?: null | {
        *       id?: string
-       *       userId: string
+       *       userId?: string
        *       type?: number
        *       asset?: number | string
        *       frozenAsset?: number | string
@@ -5073,7 +5113,7 @@ declare global {
        * ```
        */
       getUserAccountLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccountLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountLogDto> & {
           params: {
             /**
              * 用户账号日志id
@@ -5084,7 +5124,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccountLog, 'userAccountLog.getUserAccountLog', Config>;
+      ): Alova2Method<ApiResultOfUserAccountLogDto, 'userAccountLog.getUserAccountLog', Config>;
       /**
        * ---
        *
@@ -5098,15 +5138,7 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   accountId: string
-       *   account?: null | {
-       *     id?: string
-       *     userId: string
-       *     type?: number
-       *     asset?: number | string
-       *     frozenAsset?: number | string
-       *     description?: string
-       *   }
+       *   accountId?: string
        *   asset?: number | string
        *   remainderAsset?: number | string
        *   description?: string
@@ -5128,10 +5160,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     accountId: string
+       *     accountId?: string
        *     account?: null | {
        *       id?: string
-       *       userId: string
+       *       userId?: string
        *       type?: number
        *       asset?: number | string
        *       frozenAsset?: number | string
@@ -5150,12 +5182,12 @@ declare global {
        * ```
        */
       createUserAccountLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccountLog> & {
-          data: UserAccountLog;
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountLogDto> & {
+          data: SaveUserAccountLogRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccountLog, 'userAccountLog.createUserAccountLog', Config>;
+      ): Alova2Method<ApiResultOfUserAccountLogDto, 'userAccountLog.createUserAccountLog', Config>;
       /**
        * ---
        *
@@ -5169,15 +5201,7 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   accountId: string
-       *   account?: null | {
-       *     id?: string
-       *     userId: string
-       *     type?: number
-       *     asset?: number | string
-       *     frozenAsset?: number | string
-       *     description?: string
-       *   }
+       *   accountId?: string
        *   asset?: number | string
        *   remainderAsset?: number | string
        *   description?: string
@@ -5199,10 +5223,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     accountId: string
+       *     accountId?: string
        *     account?: null | {
        *       id?: string
-       *       userId: string
+       *       userId?: string
        *       type?: number
        *       asset?: number | string
        *       frozenAsset?: number | string
@@ -5221,12 +5245,12 @@ declare global {
        * ```
        */
       updateUserAccountLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccountLog> & {
-          data: UserAccountLog;
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountLogDto> & {
+          data: SaveUserAccountLogRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccountLog, 'userAccountLog.updateUserAccountLog', Config>;
+      ): Alova2Method<ApiResultOfUserAccountLogDto, 'userAccountLog.updateUserAccountLog', Config>;
       /**
        * ---
        *
@@ -5258,10 +5282,10 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     accountId: string
+       *     accountId?: string
        *     account?: null | {
        *       id?: string
-       *       userId: string
+       *       userId?: string
        *       type?: number
        *       asset?: number | string
        *       frozenAsset?: number | string
@@ -5280,7 +5304,7 @@ declare global {
        * ```
        */
       deleteUserAccountLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccountLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountLogDto> & {
           params: {
             /**
              * 用户账号日志id
@@ -5291,7 +5315,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccountLog, 'userAccountLog.deleteUserAccountLog', Config>;
+      ): Alova2Method<ApiResultOfUserAccountLogDto, 'userAccountLog.deleteUserAccountLog', Config>;
       /**
        * ---
        *
@@ -5375,7 +5399,7 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       userId: string
+       *       userId?: string
        *       type?: number
        *       asset?: number | string
        *       frozenAsset?: number | string
@@ -5395,7 +5419,7 @@ declare global {
        * ```
        */
       getUserAccountList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserAccount> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserAccountDto> & {
           params: {
             /**
              * 用户id
@@ -5426,7 +5450,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfUserAccount, 'userAccount.getUserAccountList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfUserAccountDto, 'userAccount.getUserAccountList', Config>;
       /**
        * ---
        *
@@ -5458,7 +5482,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
+       *     userId?: string
        *     type?: number
        *     asset?: number | string
        *     frozenAsset?: number | string
@@ -5472,7 +5496,7 @@ declare global {
        * ```
        */
       getUserAccount<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccount> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountDto> & {
           params: {
             /**
              * 用户账号id
@@ -5483,7 +5507,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccount, 'userAccount.getUserAccount', Config>;
+      ): Alova2Method<ApiResultOfUserAccountDto, 'userAccount.getUserAccount', Config>;
       /**
        * ---
        *
@@ -5517,7 +5541,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
+       *     userId?: string
        *     type?: number
        *     asset?: number | string
        *     frozenAsset?: number | string
@@ -5531,7 +5555,7 @@ declare global {
        * ```
        */
       getUserAccountByUserId<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccount> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountDto> & {
           params: {
             /**
              * 用户账号id
@@ -5547,7 +5571,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccount, 'userAccount.getUserAccountByUserId', Config>;
+      ): Alova2Method<ApiResultOfUserAccountDto, 'userAccount.getUserAccountByUserId', Config>;
       /**
        * ---
        *
@@ -5561,7 +5585,7 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   userId: string
+       *   userId?: string
        *   type?: number
        *   asset?: number | string
        *   frozenAsset?: number | string
@@ -5583,7 +5607,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
+       *     userId?: string
        *     type?: number
        *     asset?: number | string
        *     frozenAsset?: number | string
@@ -5597,12 +5621,12 @@ declare global {
        * ```
        */
       createUserAccount<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccount> & {
-          data: UserAccount;
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountDto> & {
+          data: SaveUserAccountRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccount, 'userAccount.createUserAccount', Config>;
+      ): Alova2Method<ApiResultOfUserAccountDto, 'userAccount.createUserAccount', Config>;
       /**
        * ---
        *
@@ -5616,7 +5640,7 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   userId: string
+       *   userId?: string
        *   type?: number
        *   asset?: number | string
        *   frozenAsset?: number | string
@@ -5638,7 +5662,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
+       *     userId?: string
        *     type?: number
        *     asset?: number | string
        *     frozenAsset?: number | string
@@ -5652,12 +5676,12 @@ declare global {
        * ```
        */
       updateUserAccount<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccount> & {
-          data: UserAccount;
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountDto> & {
+          data: SaveUserAccountRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccount, 'userAccount.updateUserAccount', Config>;
+      ): Alova2Method<ApiResultOfUserAccountDto, 'userAccount.updateUserAccount', Config>;
       /**
        * ---
        *
@@ -5689,7 +5713,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
+       *     userId?: string
        *     type?: number
        *     asset?: number | string
        *     frozenAsset?: number | string
@@ -5703,7 +5727,7 @@ declare global {
        * ```
        */
       deleteUserAccount<
-        Config extends Alova2MethodConfig<ApiResultOfUserAccount> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserAccountDto> & {
           params: {
             /**
              * 用户账号id
@@ -5714,7 +5738,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserAccount, 'userAccount.deleteUserAccount', Config>;
+      ): Alova2Method<ApiResultOfUserAccountDto, 'userAccount.deleteUserAccount', Config>;
       /**
        * ---
        *
@@ -5850,7 +5874,7 @@ declare global {
        * ```
        */
       getUserMessageList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserMessage> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserMessageDto> & {
           params: {
             startTime?: string;
             endTime?: string;
@@ -5877,11 +5901,11 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfUserMessage, 'userMessage.getUserMessageList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfUserMessageDto, 'userMessage.getUserMessageList', Config>;
       /**
        * ---
        *
-       * [GET] 获取用户消息详情
+       * [GET] 获取用户消息详情（同时置为已读）
        *
        * **path:** /api/Base/UserMessages/get
        *
@@ -5953,7 +5977,7 @@ declare global {
        * ```
        */
       getUserMessage<
-        Config extends Alova2MethodConfig<ApiResultOfUserMessage> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserMessageDto> & {
           params: {
             /**
              * 用户消息id
@@ -5964,7 +5988,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserMessage, 'userMessage.getUserMessage', Config>;
+      ): Alova2Method<ApiResultOfUserMessageDto, 'userMessage.getUserMessage', Config>;
       /**
        * ---
        *
@@ -5983,33 +6007,6 @@ declare global {
        *   senderId?: string
        *   senderName?: string
        *   receiverId?: string
-       *   receiverUser?: null | {
-       *     userName: string
-       *     email?: string | null
-       *     name?: string
-       *     avatarUrl?: string
-       *     phoneNumber?: string | null
-       *     description?: string
-       *     rights?: string
-       *     // [items] start
-       *     // [items] end
-       *     rightsList?: string[]
-       *     signature?: string
-       *     enabled?: boolean
-       *     date?: string
-       *     id?: string | null
-       *     normalizedUserName?: string | null
-       *     normalizedEmail?: string | null
-       *     emailConfirmed?: boolean
-       *     passwordHash?: string | null
-       *     securityStamp?: string | null
-       *     concurrencyStamp?: string | null
-       *     phoneNumberConfirmed?: boolean
-       *     twoFactorEnabled?: boolean
-       *     lockoutEnd?: string | null
-       *     lockoutEnabled?: boolean
-       *     accessFailedCount?: number | string
-       *   }
        *   isDeleted?: boolean
        *   isReaded?: boolean
        *   createdAt?: string
@@ -6074,12 +6071,12 @@ declare global {
        * ```
        */
       createUserMessage<
-        Config extends Alova2MethodConfig<ApiResultOfUserMessage> & {
-          data: UserMessage;
+        Config extends Alova2MethodConfig<ApiResultOfUserMessageDto> & {
+          data: SaveUserMessageRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserMessage, 'userMessage.createUserMessage', Config>;
+      ): Alova2Method<ApiResultOfUserMessageDto, 'userMessage.createUserMessage', Config>;
       /**
        * ---
        *
@@ -6098,33 +6095,6 @@ declare global {
        *   senderId?: string
        *   senderName?: string
        *   receiverId?: string
-       *   receiverUser?: null | {
-       *     userName: string
-       *     email?: string | null
-       *     name?: string
-       *     avatarUrl?: string
-       *     phoneNumber?: string | null
-       *     description?: string
-       *     rights?: string
-       *     // [items] start
-       *     // [items] end
-       *     rightsList?: string[]
-       *     signature?: string
-       *     enabled?: boolean
-       *     date?: string
-       *     id?: string | null
-       *     normalizedUserName?: string | null
-       *     normalizedEmail?: string | null
-       *     emailConfirmed?: boolean
-       *     passwordHash?: string | null
-       *     securityStamp?: string | null
-       *     concurrencyStamp?: string | null
-       *     phoneNumberConfirmed?: boolean
-       *     twoFactorEnabled?: boolean
-       *     lockoutEnd?: string | null
-       *     lockoutEnabled?: boolean
-       *     accessFailedCount?: number | string
-       *   }
        *   isDeleted?: boolean
        *   isReaded?: boolean
        *   createdAt?: string
@@ -6189,12 +6159,12 @@ declare global {
        * ```
        */
       updateUserMessage<
-        Config extends Alova2MethodConfig<ApiResultOfUserMessage> & {
-          data: UserMessage;
+        Config extends Alova2MethodConfig<ApiResultOfUserMessageDto> & {
+          data: SaveUserMessageRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserMessage, 'userMessage.updateUserMessage', Config>;
+      ): Alova2Method<ApiResultOfUserMessageDto, 'userMessage.updateUserMessage', Config>;
       /**
        * ---
        *
@@ -6318,7 +6288,7 @@ declare global {
        * ```
        */
       deleteUserMessage<
-        Config extends Alova2MethodConfig<ApiResultOfUserMessage> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserMessageDto> & {
           params: {
             /**
              * 用户消息id
@@ -6329,7 +6299,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserMessage, 'userMessage.deleteUserMessage', Config>;
+      ): Alova2Method<ApiResultOfUserMessageDto, 'userMessage.deleteUserMessage', Config>;
       /**
        * ---
        *
@@ -6415,7 +6385,7 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       requestUrl: string
+       *       requestUrl?: string
        *       requestMethod?: string
        *       requestBody?: string
        *       requestMilliseconds?: number | string
@@ -6423,7 +6393,7 @@ declare global {
        *       content?: string
        *       userId?: string
        *       userName?: string
-       *       ipAddress: string
+       *       ipAddress?: string
        *       ipInfo?: string
        *       adCode?: string
        *       ipLocation?: string
@@ -6445,7 +6415,7 @@ declare global {
        * ```
        */
       getUserOperateLogList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserOperateLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserOperateLogDto> & {
           params: {
             /**
              * 类型
@@ -6481,7 +6451,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfUserOperateLog, 'userOperateLog.getUserOperateLogList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfUserOperateLogDto, 'userOperateLog.getUserOperateLogList', Config>;
       /**
        * ---
        *
@@ -6513,7 +6483,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     requestUrl: string
+       *     requestUrl?: string
        *     requestMethod?: string
        *     requestBody?: string
        *     requestMilliseconds?: number | string
@@ -6521,7 +6491,7 @@ declare global {
        *     content?: string
        *     userId?: string
        *     userName?: string
-       *     ipAddress: string
+       *     ipAddress?: string
        *     ipInfo?: string
        *     adCode?: string
        *     ipLocation?: string
@@ -6537,7 +6507,7 @@ declare global {
        * ```
        */
       getUserOperateLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserOperateLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserOperateLogDto> & {
           params: {
             /**
              * 用户操作日志id
@@ -6548,7 +6518,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserOperateLog, 'userOperateLog.getUserOperateLog', Config>;
+      ): Alova2Method<ApiResultOfUserOperateLogDto, 'userOperateLog.getUserOperateLog', Config>;
       /**
        * ---
        *
@@ -6594,7 +6564,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     requestUrl: string
+       *     requestUrl?: string
        *     requestMethod?: string
        *     requestBody?: string
        *     requestMilliseconds?: number | string
@@ -6602,7 +6572,7 @@ declare global {
        *     content?: string
        *     userId?: string
        *     userName?: string
-       *     ipAddress: string
+       *     ipAddress?: string
        *     ipInfo?: string
        *     adCode?: string
        *     ipLocation?: string
@@ -6618,12 +6588,12 @@ declare global {
        * ```
        */
       createUserOperateLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserOperateLog> & {
-          data: UserOperateLog;
+        Config extends Alova2MethodConfig<ApiResultOfUserOperateLogDto> & {
+          data: SaveUserOperateLogRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserOperateLog, 'userOperateLog.createUserOperateLog', Config>;
+      ): Alova2Method<ApiResultOfUserOperateLogDto, 'userOperateLog.createUserOperateLog', Config>;
       /**
        * ---
        *
@@ -6669,7 +6639,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     requestUrl: string
+       *     requestUrl?: string
        *     requestMethod?: string
        *     requestBody?: string
        *     requestMilliseconds?: number | string
@@ -6677,7 +6647,7 @@ declare global {
        *     content?: string
        *     userId?: string
        *     userName?: string
-       *     ipAddress: string
+       *     ipAddress?: string
        *     ipInfo?: string
        *     adCode?: string
        *     ipLocation?: string
@@ -6693,12 +6663,12 @@ declare global {
        * ```
        */
       updateUserOperateLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserOperateLog> & {
-          data: UserOperateLog;
+        Config extends Alova2MethodConfig<ApiResultOfUserOperateLogDto> & {
+          data: SaveUserOperateLogRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserOperateLog, 'userOperateLog.updateUserOperateLog', Config>;
+      ): Alova2Method<ApiResultOfUserOperateLogDto, 'userOperateLog.updateUserOperateLog', Config>;
       /**
        * ---
        *
@@ -6730,7 +6700,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     requestUrl: string
+       *     requestUrl?: string
        *     requestMethod?: string
        *     requestBody?: string
        *     requestMilliseconds?: number | string
@@ -6738,7 +6708,7 @@ declare global {
        *     content?: string
        *     userId?: string
        *     userName?: string
-       *     ipAddress: string
+       *     ipAddress?: string
        *     ipInfo?: string
        *     adCode?: string
        *     ipLocation?: string
@@ -6754,7 +6724,7 @@ declare global {
        * ```
        */
       deleteUserOperateLog<
-        Config extends Alova2MethodConfig<ApiResultOfUserOperateLog> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserOperateLogDto> & {
           params: {
             /**
              * 用户操作日志id
@@ -6765,7 +6735,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserOperateLog, 'userOperateLog.deleteUserOperateLog', Config>;
+      ): Alova2Method<ApiResultOfUserOperateLogDto, 'userOperateLog.deleteUserOperateLog', Config>;
       /**
        * ---
        *
@@ -7911,11 +7881,11 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       userId: string
-       *       userName: string
-       *       openId: string
+       *       userId?: string
+       *       userName?: string
+       *       openId?: string
        *       orderNum?: string
-       *       amount: number | string
+       *       amount?: number | string
        *       wechatOrderNum?: string
        *       packageInfo?: string
        *       status?: number
@@ -7936,7 +7906,7 @@ declare global {
        * ```
        */
       getUserWalletWithdrawOrderList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserWalletWithdrawOrder> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfUserWalletWithdrawOrderDto> & {
           params: {
             startTime?: string;
             endTime?: string;
@@ -7966,7 +7936,7 @@ declare global {
       >(
         config: Config
       ): Alova2Method<
-        ApiResultOfPageListOfUserWalletWithdrawOrder,
+        ApiResultOfPageListOfUserWalletWithdrawOrderDto,
         'userWalletWithdrawOrder.getUserWalletWithdrawOrderList',
         Config
       >;
@@ -8001,11 +7971,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
-       *     userName: string
-       *     openId: string
+       *     userId?: string
+       *     userName?: string
+       *     openId?: string
        *     orderNum?: string
-       *     amount: number | string
+       *     amount?: number | string
        *     wechatOrderNum?: string
        *     packageInfo?: string
        *     status?: number
@@ -8020,7 +7990,7 @@ declare global {
        * ```
        */
       getUserWalletWithdrawOrder<
-        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrder> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrderDto> & {
           params: {
             /**
              * 钱包提现账单id
@@ -8031,7 +8001,11 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfUserWalletWithdrawOrder, 'userWalletWithdrawOrder.getUserWalletWithdrawOrder', Config>;
+      ): Alova2Method<
+        ApiResultOfUserWalletWithdrawOrderDto,
+        'userWalletWithdrawOrder.getUserWalletWithdrawOrder',
+        Config
+      >;
       /**
        * ---
        *
@@ -8063,11 +8037,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
-       *     userName: string
-       *     openId: string
+       *     userId?: string
+       *     userName?: string
+       *     openId?: string
        *     orderNum?: string
-       *     amount: number | string
+       *     amount?: number | string
        *     wechatOrderNum?: string
        *     packageInfo?: string
        *     status?: number
@@ -8082,7 +8056,7 @@ declare global {
        * ```
        */
       getUserWalletWithdrawOrderByNum<
-        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrder> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrderDto> & {
           params: {
             /**
              * 钱包提现账单id
@@ -8094,7 +8068,7 @@ declare global {
       >(
         config: Config
       ): Alova2Method<
-        ApiResultOfUserWalletWithdrawOrder,
+        ApiResultOfUserWalletWithdrawOrderDto,
         'userWalletWithdrawOrder.getUserWalletWithdrawOrderByNum',
         Config
       >;
@@ -8111,11 +8085,11 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   userId: string
-       *   userName: string
-       *   openId: string
+       *   userId?: string
+       *   userName?: string
+       *   openId?: string
        *   orderNum?: string
-       *   amount: number | string
+       *   amount?: number | string
        *   wechatOrderNum?: string
        *   packageInfo?: string
        *   status?: number
@@ -8138,11 +8112,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
-       *     userName: string
-       *     openId: string
+       *     userId?: string
+       *     userName?: string
+       *     openId?: string
        *     orderNum?: string
-       *     amount: number | string
+       *     amount?: number | string
        *     wechatOrderNum?: string
        *     packageInfo?: string
        *     status?: number
@@ -8157,13 +8131,13 @@ declare global {
        * ```
        */
       createUserWalletWithdrawOrder<
-        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrder> & {
-          data: UserWalletWithdrawOrder;
+        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrderDto> & {
+          data: SaveUserWalletWithdrawOrderRequest;
         }
       >(
         config: Config
       ): Alova2Method<
-        ApiResultOfUserWalletWithdrawOrder,
+        ApiResultOfUserWalletWithdrawOrderDto,
         'userWalletWithdrawOrder.createUserWalletWithdrawOrder',
         Config
       >;
@@ -8180,11 +8154,11 @@ declare global {
        * ```ts
        * type RequestBody = {
        *   id?: string
-       *   userId: string
-       *   userName: string
-       *   openId: string
+       *   userId?: string
+       *   userName?: string
+       *   openId?: string
        *   orderNum?: string
-       *   amount: number | string
+       *   amount?: number | string
        *   wechatOrderNum?: string
        *   packageInfo?: string
        *   status?: number
@@ -8207,11 +8181,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
-       *     userName: string
-       *     openId: string
+       *     userId?: string
+       *     userName?: string
+       *     openId?: string
        *     orderNum?: string
-       *     amount: number | string
+       *     amount?: number | string
        *     wechatOrderNum?: string
        *     packageInfo?: string
        *     status?: number
@@ -8226,13 +8200,13 @@ declare global {
        * ```
        */
       updateUserWalletWithdrawOrder<
-        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrder> & {
-          data: UserWalletWithdrawOrder;
+        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrderDto> & {
+          data: SaveUserWalletWithdrawOrderRequest;
         }
       >(
         config: Config
       ): Alova2Method<
-        ApiResultOfUserWalletWithdrawOrder,
+        ApiResultOfUserWalletWithdrawOrderDto,
         'userWalletWithdrawOrder.updateUserWalletWithdrawOrder',
         Config
       >;
@@ -8267,11 +8241,11 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     userId: string
-       *     userName: string
-       *     openId: string
+       *     userId?: string
+       *     userName?: string
+       *     openId?: string
        *     orderNum?: string
-       *     amount: number | string
+       *     amount?: number | string
        *     wechatOrderNum?: string
        *     packageInfo?: string
        *     status?: number
@@ -8286,7 +8260,7 @@ declare global {
        * ```
        */
       deleteUserWalletWithdrawOrder<
-        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrder> & {
+        Config extends Alova2MethodConfig<ApiResultOfUserWalletWithdrawOrderDto> & {
           params: {
             /**
              * 钱包提现账单id
@@ -8298,7 +8272,7 @@ declare global {
       >(
         config: Config
       ): Alova2Method<
-        ApiResultOfUserWalletWithdrawOrder,
+        ApiResultOfUserWalletWithdrawOrderDto,
         'userWalletWithdrawOrder.deleteUserWalletWithdrawOrder',
         Config
       >;

@@ -5,9 +5,9 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 微信模块 - version v10.0.9.0
+ * TNT.WebApi 接口文档 | 微信模块 - version v10.0.13.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.12
+ * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
  *
  * OpenAPI version: 3.1.1
  *
@@ -529,7 +529,7 @@ export interface ApiResultOfPageListOfFreePublishList_Item {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfWxUser {
+export interface ApiResultOfPageListOfWxUserDto {
   /**
    * 响应编号
    */
@@ -540,7 +540,7 @@ export interface ApiResultOfPageListOfWxUser {
    */
 
   message?: string;
-  data?: null | PageListOfWxUser;
+  data?: null | PageListOfWxUserDto;
   /**
    * 扩展数据
    */
@@ -552,7 +552,7 @@ export interface ApiResultOfPageListOfWxUser {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfWxUserMap {
+export interface ApiResultOfPageListOfWxUserMapDto {
   /**
    * 响应编号
    */
@@ -563,7 +563,7 @@ export interface ApiResultOfPageListOfWxUserMap {
    */
 
   message?: string;
-  data?: null | PageListOfWxUserMap;
+  data?: null | PageListOfWxUserMapDto;
   /**
    * 扩展数据
    */
@@ -671,7 +671,7 @@ export interface ApiResultOfSubmitFreePublishResultJson {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfSyncApiResult {
+export interface ApiResultOfSyncWxUserResult {
   /**
    * 响应编号
    */
@@ -682,7 +682,7 @@ export interface ApiResultOfSyncApiResult {
    */
 
   message?: string;
-  data?: null | SyncApiResult;
+  data?: null | SyncWxUserResult;
   /**
    * 扩展数据
    */
@@ -744,7 +744,7 @@ export interface ApiResultOfWxJsonResult {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfWxUser {
+export interface ApiResultOfWxUserDto {
   /**
    * 响应编号
    */
@@ -755,7 +755,7 @@ export interface ApiResultOfWxUser {
    */
 
   message?: string;
-  data?: null | WxUser;
+  data?: null | WxUserDto;
   /**
    * 扩展数据
    */
@@ -767,7 +767,7 @@ export interface ApiResultOfWxUser {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfWxUserMap {
+export interface ApiResultOfWxUserMapDto {
   /**
    * 响应编号
    */
@@ -778,7 +778,7 @@ export interface ApiResultOfWxUserMap {
    */
 
   message?: string;
-  data?: null | WxUserMap;
+  data?: null | WxUserMapDto;
   /**
    * 扩展数据
    */
@@ -1181,16 +1181,16 @@ export interface PageListOfFreePublishList_Item {
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfWxUser {
-  list?: WxUser[];
+export interface PageListOfWxUserDto {
+  list?: WxUserDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
   totalItemCount?: number | string;
   extendData?: null;
 }
-export interface PageListOfWxUserMap {
-  list?: WxUserMap[];
+export interface PageListOfWxUserMapDto {
+  list?: WxUserMapDto[];
   page?: number | string;
   pageSize?: number | string;
   totalPageCount?: number | string;
@@ -1228,6 +1228,29 @@ export interface Promotion {
   goods_detail?: GoodsDetail[] | null;
 }
 export type ReturnCode = number;
+export interface SaveWxUserMapRequest {
+  openId: string;
+  userId: string;
+  description?: string;
+}
+export interface SaveWxUserRequest {
+  openId: string;
+  unionId?: string;
+  nickName?: string;
+  avatarUrl?: string;
+  sex?: number | string;
+  country?: string;
+  province?: string;
+  city?: string;
+  phoneNumber?: string;
+  identityNumber?: string;
+  description?: string;
+  isSubscribe?: boolean;
+  isEmployee?: boolean;
+  type?: WxUserType;
+  creationDate?: string;
+  lastActiveDate?: string;
+}
 export interface Scene {
   device_id?: string | null;
 }
@@ -1249,16 +1272,8 @@ export interface SubmitFreePublishResultJson {
   p2PData?: null;
   hints?: null;
 }
-export interface SyncApiResult {
-  /**
-   * 总记录数
-   */
-
+export interface SyncWxUserResult {
   totalCount?: number | string;
-  /**
-   * 同步记录数
-   */
-
   count?: number | string;
 }
 export type UploadMediaFileType = 'image' | 'voice' | 'video' | 'thumb' | 'news';
@@ -1275,8 +1290,8 @@ export interface WxJsonResult {
   p2PData?: null;
   hints?: null;
 }
-export interface WxUser {
-  openId: string;
+export interface WxUserDto {
+  openId?: string;
   unionId?: string;
   nickName?: string;
   avatarUrl?: string;
@@ -1293,10 +1308,10 @@ export interface WxUser {
   creationDate?: string;
   lastActiveDate?: string;
 }
-export interface WxUserMap {
-  openId: string;
-  wxUser?: null | WxUser;
-  userId: string;
+export interface WxUserMapDto {
+  openId?: string;
+  wxUser?: null | WxUserDto;
+  userId?: string;
   user?: null | ApplicationUser;
   description?: string;
 }
@@ -2896,7 +2911,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -2921,7 +2936,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       onLogin<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
           params: {
             /**
              * wx.login 返回的 code
@@ -2937,7 +2952,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxOpen.onLogin', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxOpen.onLogin', Config>;
       /**
        * ---
        *
@@ -2973,7 +2988,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -2998,7 +3013,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       onCheckEmployeeRelation<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
           params: {
             /**
              * 用户openId
@@ -3020,7 +3035,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxOpen.onCheckEmployeeRelation', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxOpen.onCheckEmployeeRelation', Config>;
       /**
        * ---
        *
@@ -3997,9 +4012,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *     // [items] start
        *     // [items] end
        *     list?: Array<{
-       *       openId: string
+       *       openId?: string
        *       wxUser?: null | {
-       *         openId: string
+       *         openId?: string
        *         unionId?: string
        *         nickName?: string
        *         avatarUrl?: string
@@ -4016,7 +4031,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *         creationDate?: string
        *         lastActiveDate?: string
        *       }
-       *       userId: string
+       *       userId?: string
        *       user?: null | {
        *         userName: string
        *         email?: string | null
@@ -4060,7 +4075,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       getWxUserMapList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfWxUserMap> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfWxUserMapDto> & {
           params: {
             /**
              * 是否关注
@@ -4091,7 +4106,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfWxUserMap, 'wxUserMap.getWxUserMapList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfWxUserMapDto, 'wxUserMap.getWxUserMapList', Config>;
       /**
        * ---
        *
@@ -4122,9 +4137,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     wxUser?: null | {
-       *       openId: string
+       *       openId?: string
        *       unionId?: string
        *       nickName?: string
        *       avatarUrl?: string
@@ -4141,7 +4156,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *       creationDate?: string
        *       lastActiveDate?: string
        *     }
-       *     userId: string
+       *     userId?: string
        *     user?: null | {
        *       userName: string
        *       email?: string | null
@@ -4179,7 +4194,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       getWxUserMap<
-        Config extends Alova2MethodConfig<ApiResultOfWxUserMap> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserMapDto> & {
           params: {
             /**
              * 微信用户id
@@ -4190,7 +4205,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUserMap, 'wxUserMap.getWxUserMap', Config>;
+      ): Alova2Method<ApiResultOfWxUserMapDto, 'wxUserMap.getWxUserMap', Config>;
       /**
        * ---
        *
@@ -4204,52 +4219,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```ts
        * type RequestBody = {
        *   openId: string
-       *   wxUser?: null | {
-       *     openId: string
-       *     unionId?: string
-       *     nickName?: string
-       *     avatarUrl?: string
-       *     sex?: number | string
-       *     country?: string
-       *     province?: string
-       *     city?: string
-       *     phoneNumber?: string
-       *     identityNumber?: string
-       *     description?: string
-       *     isSubscribe?: boolean
-       *     isEmployee?: boolean
-       *     type?: number
-       *     creationDate?: string
-       *     lastActiveDate?: string
-       *   }
        *   userId: string
-       *   user?: null | {
-       *     userName: string
-       *     email?: string | null
-       *     name?: string
-       *     avatarUrl?: string
-       *     phoneNumber?: string | null
-       *     description?: string
-       *     rights?: string
-       *     // [items] start
-       *     // [items] end
-       *     rightsList?: string[]
-       *     signature?: string
-       *     enabled?: boolean
-       *     date?: string
-       *     id?: string | null
-       *     normalizedUserName?: string | null
-       *     normalizedEmail?: string | null
-       *     emailConfirmed?: boolean
-       *     passwordHash?: string | null
-       *     securityStamp?: string | null
-       *     concurrencyStamp?: string | null
-       *     phoneNumberConfirmed?: boolean
-       *     twoFactorEnabled?: boolean
-       *     lockoutEnd?: string | null
-       *     lockoutEnabled?: boolean
-       *     accessFailedCount?: number | string
-       *   }
        *   description?: string
        * }
        * ```
@@ -4267,9 +4237,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     wxUser?: null | {
-       *       openId: string
+       *       openId?: string
        *       unionId?: string
        *       nickName?: string
        *       avatarUrl?: string
@@ -4286,7 +4256,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *       creationDate?: string
        *       lastActiveDate?: string
        *     }
-       *     userId: string
+       *     userId?: string
        *     user?: null | {
        *       userName: string
        *       email?: string | null
@@ -4324,12 +4294,12 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       createWxUserMap<
-        Config extends Alova2MethodConfig<ApiResultOfWxUserMap> & {
-          data: WxUserMap;
+        Config extends Alova2MethodConfig<ApiResultOfWxUserMapDto> & {
+          data: SaveWxUserMapRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUserMap, 'wxUserMap.createWxUserMap', Config>;
+      ): Alova2Method<ApiResultOfWxUserMapDto, 'wxUserMap.createWxUserMap', Config>;
       /**
        * ---
        *
@@ -4343,52 +4313,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```ts
        * type RequestBody = {
        *   openId: string
-       *   wxUser?: null | {
-       *     openId: string
-       *     unionId?: string
-       *     nickName?: string
-       *     avatarUrl?: string
-       *     sex?: number | string
-       *     country?: string
-       *     province?: string
-       *     city?: string
-       *     phoneNumber?: string
-       *     identityNumber?: string
-       *     description?: string
-       *     isSubscribe?: boolean
-       *     isEmployee?: boolean
-       *     type?: number
-       *     creationDate?: string
-       *     lastActiveDate?: string
-       *   }
        *   userId: string
-       *   user?: null | {
-       *     userName: string
-       *     email?: string | null
-       *     name?: string
-       *     avatarUrl?: string
-       *     phoneNumber?: string | null
-       *     description?: string
-       *     rights?: string
-       *     // [items] start
-       *     // [items] end
-       *     rightsList?: string[]
-       *     signature?: string
-       *     enabled?: boolean
-       *     date?: string
-       *     id?: string | null
-       *     normalizedUserName?: string | null
-       *     normalizedEmail?: string | null
-       *     emailConfirmed?: boolean
-       *     passwordHash?: string | null
-       *     securityStamp?: string | null
-       *     concurrencyStamp?: string | null
-       *     phoneNumberConfirmed?: boolean
-       *     twoFactorEnabled?: boolean
-       *     lockoutEnd?: string | null
-       *     lockoutEnabled?: boolean
-       *     accessFailedCount?: number | string
-       *   }
        *   description?: string
        * }
        * ```
@@ -4406,9 +4331,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     wxUser?: null | {
-       *       openId: string
+       *       openId?: string
        *       unionId?: string
        *       nickName?: string
        *       avatarUrl?: string
@@ -4425,7 +4350,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *       creationDate?: string
        *       lastActiveDate?: string
        *     }
-       *     userId: string
+       *     userId?: string
        *     user?: null | {
        *       userName: string
        *       email?: string | null
@@ -4463,12 +4388,12 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       updateWxUserMap<
-        Config extends Alova2MethodConfig<ApiResultOfWxUserMap> & {
-          data: WxUserMap;
+        Config extends Alova2MethodConfig<ApiResultOfWxUserMapDto> & {
+          data: SaveWxUserMapRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUserMap, 'wxUserMap.updateWxUserMap', Config>;
+      ): Alova2Method<ApiResultOfWxUserMapDto, 'wxUserMap.updateWxUserMap', Config>;
       /**
        * ---
        *
@@ -4499,9 +4424,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     wxUser?: null | {
-       *       openId: string
+       *       openId?: string
        *       unionId?: string
        *       nickName?: string
        *       avatarUrl?: string
@@ -4518,7 +4443,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *       creationDate?: string
        *       lastActiveDate?: string
        *     }
-       *     userId: string
+       *     userId?: string
        *     user?: null | {
        *       userName: string
        *       email?: string | null
@@ -4556,7 +4481,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       deleteWxUserMap<
-        Config extends Alova2MethodConfig<ApiResultOfWxUserMap> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserMapDto> & {
           params: {
             /**
              * 微信应用用户映射id
@@ -4567,7 +4492,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUserMap, 'wxUserMap.deleteWxUserMap', Config>;
+      ): Alova2Method<ApiResultOfWxUserMapDto, 'wxUserMap.deleteWxUserMap', Config>;
       /**
        * ---
        *
@@ -4656,7 +4581,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *     // [items] start
        *     // [items] end
        *     list?: Array<{
-       *       openId: string
+       *       openId?: string
        *       unionId?: string
        *       nickName?: string
        *       avatarUrl?: string
@@ -4687,7 +4612,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       getWxUserList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfWxUser> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfWxUserDto> & {
           params: {
             /**
              * 用户类型
@@ -4733,7 +4658,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfWxUser, 'wxUser.getWxUserList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfWxUserDto, 'wxUser.getWxUserList', Config>;
       /**
        * ---
        *
@@ -4764,7 +4689,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -4789,7 +4714,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       getWxUser<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
           params: {
             /**
              * 微信粉丝openid
@@ -4800,11 +4725,11 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxUser.getWxUser', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxUser.getWxUser', Config>;
       /**
        * ---
        *
-       * [POST] 创建微信粉丝
+       * [POST] 创建微信粉丝（已存在则更新资料）
        *
        * **path:** /api/Weixin/WxUsers/create
        *
@@ -4845,7 +4770,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -4870,12 +4795,12 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       createWxUser<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
-          data: WxUser;
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
+          data: SaveWxUserRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxUser.createWxUser', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxUser.createWxUser', Config>;
       /**
        * ---
        *
@@ -4920,7 +4845,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -4945,12 +4870,12 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       updateWxUser<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
-          data: WxUser;
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
+          data: SaveWxUserRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxUser.updateWxUser', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxUser.updateWxUser', Config>;
       /**
        * ---
        *
@@ -4963,7 +4888,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * **Query Parameters**
        * ```ts
        * type QueryParameters = {
-       *   // 微信粉丝id
+       *   // 微信粉丝openid
        *   id?: string
        * }
        * ```
@@ -4981,7 +4906,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     openId: string
+       *     openId?: string
        *     unionId?: string
        *     nickName?: string
        *     avatarUrl?: string
@@ -5006,10 +4931,10 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       deleteWxUser<
-        Config extends Alova2MethodConfig<ApiResultOfWxUser> & {
+        Config extends Alova2MethodConfig<ApiResultOfWxUserDto> & {
           params: {
             /**
-             * 微信粉丝id
+             * 微信粉丝openid
              */
 
             id?: string;
@@ -5017,7 +4942,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfWxUser, 'wxUser.deleteWxUser', Config>;
+      ): Alova2Method<ApiResultOfWxUserDto, 'wxUser.deleteWxUser', Config>;
       /**
        * ---
        *
@@ -5087,9 +5012,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     // 总记录数
        *     totalCount?: number | string
-       *     // 同步记录数
        *     count?: number | string
        *   }
        *   // 扩展数据
@@ -5100,7 +5023,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * ```
        */
       syncWxUser<
-        Config extends Alova2MethodConfig<ApiResultOfSyncApiResult> & {
+        Config extends Alova2MethodConfig<ApiResultOfSyncWxUserResult> & {
           params: {
             /**
              * 第一个拉取的OPENID，不填默认从头开始拉取
@@ -5111,7 +5034,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfSyncApiResult, 'wxUser.syncWxUser', Config>;
+      ): Alova2Method<ApiResultOfSyncWxUserResult, 'wxUser.syncWxUser', Config>;
     };
   }
 

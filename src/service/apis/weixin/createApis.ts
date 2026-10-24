@@ -5,9 +5,9 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 微信模块 - version v10.0.9.0
+ * TNT.WebApi 接口文档 | 微信模块 - version v10.0.13.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.12
+ * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
  *
  * OpenAPI version: 3.1.1
  *

@@ -5,9 +5,9 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | App 模块 - version v10.0.9.0
+ * TNT.WebApi 接口文档 | App 模块 - version v10.0.13.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.12
+ * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
  *
  * OpenAPI version: 3.1.1
  *
@@ -93,7 +93,7 @@ type Alova2Method<
       >
     : never;
 
-export interface ApiResultOfAppVersion {
+export interface ApiResultOfAppVersionDto {
   /**
    * 响应编号
    */
@@ -104,7 +104,7 @@ export interface ApiResultOfAppVersion {
    */
 
   message?: string;
-  data?: null | AppVersion;
+  data?: null | AppVersionDto;
   /**
    * 扩展数据
    */
@@ -143,7 +143,7 @@ export interface ApiResultOfint {
 
   isSuccess?: boolean;
 }
-export interface ApiResultOfPageListOfAppVersion {
+export interface ApiResultOfPageListOfAppVersionDto {
   /**
    * 响应编号
    */
@@ -154,7 +154,7 @@ export interface ApiResultOfPageListOfAppVersion {
    */
 
   message?: string;
-  data?: null | PageListOfAppVersion;
+  data?: null | PageListOfAppVersionDto;
   /**
    * 扩展数据
    */
@@ -166,7 +166,26 @@ export interface ApiResultOfPageListOfAppVersion {
 
   isSuccess?: boolean;
 }
-export interface AppVersion {
+export interface AppVersionDto {
+  id?: string;
+  appId?: string;
+  version?: string;
+  versionValue?: number | string;
+  androidFileUrl?: string;
+  iosFileUrl?: string;
+  description?: string;
+  enabled?: boolean;
+  date?: string;
+}
+export interface PageListOfAppVersionDto {
+  list?: AppVersionDto[];
+  page?: number | string;
+  pageSize?: number | string;
+  totalPageCount?: number | string;
+  totalItemCount?: number | string;
+  extendData?: null;
+}
+export interface SaveAppVersionRequest {
   id?: string;
   appId: string;
   version: string;
@@ -176,14 +195,6 @@ export interface AppVersion {
   description?: string;
   enabled?: boolean;
   date?: string;
-}
-export interface PageListOfAppVersion {
-  list?: AppVersion[];
-  page?: number | string;
-  pageSize?: number | string;
-  totalPageCount?: number | string;
-  totalItemCount?: number | string;
-  extendData?: null;
 }
 
 declare global {
@@ -222,9 +233,9 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     appId: string
-       *     version: string
-       *     versionValue: number | string
+       *     appId?: string
+       *     version?: string
+       *     versionValue?: number | string
        *     androidFileUrl?: string
        *     iosFileUrl?: string
        *     description?: string
@@ -239,7 +250,7 @@ declare global {
        * ```
        */
       checkAppVersion<
-        Config extends Alova2MethodConfig<ApiResultOfAppVersion> & {
+        Config extends Alova2MethodConfig<ApiResultOfAppVersionDto> & {
           params: {
             /**
              * appid
@@ -255,7 +266,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAppVersion, 'appVersion.checkAppVersion', Config>;
+      ): Alova2Method<ApiResultOfAppVersionDto, 'appVersion.checkAppVersion', Config>;
       /**
        * ---
        *
@@ -287,9 +298,9 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     appId: string
-       *     version: string
-       *     versionValue: number | string
+       *     appId?: string
+       *     version?: string
+       *     versionValue?: number | string
        *     androidFileUrl?: string
        *     iosFileUrl?: string
        *     description?: string
@@ -304,7 +315,7 @@ declare global {
        * ```
        */
       getAppVersion<
-        Config extends Alova2MethodConfig<ApiResultOfAppVersion> & {
+        Config extends Alova2MethodConfig<ApiResultOfAppVersionDto> & {
           params: {
             /**
              * id
@@ -315,7 +326,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAppVersion, 'appVersion.getAppVersion', Config>;
+      ): Alova2Method<ApiResultOfAppVersionDto, 'appVersion.getAppVersion', Config>;
       /**
        * ---
        *
@@ -373,9 +384,9 @@ declare global {
        *     // [items] end
        *     list?: Array<{
        *       id?: string
-       *       appId: string
-       *       version: string
-       *       versionValue: number | string
+       *       appId?: string
+       *       version?: string
+       *       versionValue?: number | string
        *       androidFileUrl?: string
        *       iosFileUrl?: string
        *       description?: string
@@ -396,7 +407,7 @@ declare global {
        * ```
        */
       getAppVersionList<
-        Config extends Alova2MethodConfig<ApiResultOfPageListOfAppVersion> & {
+        Config extends Alova2MethodConfig<ApiResultOfPageListOfAppVersionDto> & {
           params: {
             /**
              * 是否启用
@@ -422,7 +433,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfPageListOfAppVersion, 'appVersion.getAppVersionList', Config>;
+      ): Alova2Method<ApiResultOfPageListOfAppVersionDto, 'appVersion.getAppVersionList', Config>;
       /**
        * ---
        *
@@ -461,9 +472,9 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     appId: string
-       *     version: string
-       *     versionValue: number | string
+       *     appId?: string
+       *     version?: string
+       *     versionValue?: number | string
        *     androidFileUrl?: string
        *     iosFileUrl?: string
        *     description?: string
@@ -478,12 +489,12 @@ declare global {
        * ```
        */
       createAppVersion<
-        Config extends Alova2MethodConfig<ApiResultOfAppVersion> & {
-          data: AppVersion;
+        Config extends Alova2MethodConfig<ApiResultOfAppVersionDto> & {
+          data: SaveAppVersionRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAppVersion, 'appVersion.createAppVersion', Config>;
+      ): Alova2Method<ApiResultOfAppVersionDto, 'appVersion.createAppVersion', Config>;
       /**
        * ---
        *
@@ -522,9 +533,9 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     appId: string
-       *     version: string
-       *     versionValue: number | string
+       *     appId?: string
+       *     version?: string
+       *     versionValue?: number | string
        *     androidFileUrl?: string
        *     iosFileUrl?: string
        *     description?: string
@@ -539,12 +550,12 @@ declare global {
        * ```
        */
       updateAppVersion<
-        Config extends Alova2MethodConfig<ApiResultOfAppVersion> & {
-          data: AppVersion;
+        Config extends Alova2MethodConfig<ApiResultOfAppVersionDto> & {
+          data: SaveAppVersionRequest;
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAppVersion, 'appVersion.updateAppVersion', Config>;
+      ): Alova2Method<ApiResultOfAppVersionDto, 'appVersion.updateAppVersion', Config>;
       /**
        * ---
        *
@@ -576,9 +587,9 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     id?: string
-       *     appId: string
-       *     version: string
-       *     versionValue: number | string
+       *     appId?: string
+       *     version?: string
+       *     versionValue?: number | string
        *     androidFileUrl?: string
        *     iosFileUrl?: string
        *     description?: string
@@ -593,7 +604,7 @@ declare global {
        * ```
        */
       deleteAppVersion<
-        Config extends Alova2MethodConfig<ApiResultOfAppVersion> & {
+        Config extends Alova2MethodConfig<ApiResultOfAppVersionDto> & {
           params: {
             /**
              * id
@@ -604,7 +615,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<ApiResultOfAppVersion, 'appVersion.deleteAppVersion', Config>;
+      ): Alova2Method<ApiResultOfAppVersionDto, 'appVersion.deleteAppVersion', Config>;
       /**
        * ---
        *

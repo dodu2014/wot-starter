@@ -5,11 +5,11 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 微信模块 - version v10.0.13.0
+ * TNT.WebApi 接口文档 | 微信模块 - version v11.0.1.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
+ * TNT.WebApi 项目接口文档, Powered By .NET 11.0.1
  *
- * OpenAPI version: 3.1.1
+ * OpenAPI version: 3.1.2
  *
  * Contact:
  *
@@ -45,7 +45,6 @@ const apiDefinitions = {
   'mp.createLimitSceneQrcode': ['GET', '/api/Weixin/Mp/createMpLimitSceneQrcode'],
   'mpService.getMpService': ['GET', '/api/Weixin/MpServices'],
   'mpService.postMpService': ['POST', '/api/Weixin/MpServices'],
-  'oAuth.userInfoCallback': ['GET', '/api/Weixin/OAuth/userInfoCallback'],
   'wxOpen.onLogin': ['GET', '/api/Weixin/WxOpen/onLogin'],
   'wxOpen.onCheckEmployeeRelation': ['GET', '/api/Weixin/WxOpen/onCheckEmployeeRelation'],
   'wxOpen.decryptUserInfo': ['POST', '/api/Weixin/WxOpen/decryptUserInfo'],

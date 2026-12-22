@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Article } from '@/service/apis/base/globals'
+import type { ArticleDto } from '@/service/apis/base/globals'
 import { usePageTitle } from '@/hooks/usePageTitle'
 // @ts-expect-error vue2 在 vue3 中不可识别
 import mpHtml from '@/uni_modules/mp-html/components/mp-html/mp-html.vue'
@@ -15,7 +15,7 @@ definePage({
 usePageTitle('pages.article.detail.title')
 
 const toast = useGlobalToast()
-const article = ref<Article>()
+const article = ref<ArticleDto>()
 
 const tagStyle = {
   h4: 'font-weight: bold; font-size: 16px; line-height: 16px; margin: 12px 0;',

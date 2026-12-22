@@ -40,14 +40,8 @@ export default defineConfig({
       }
     },
   },
-  // 自动生成配置
-  autoGenerate: {
-    // 是否自动生成页面配置
-    pages: true,
-    manifest: true,
-  },
   // 小程序开发者工具配置
-  devtools: {
+  mpDevTools: {
     // 是否自动打开小程序开发者工具
     open: true,
   },

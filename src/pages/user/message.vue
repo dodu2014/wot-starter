@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserMessage } from '@/service/apis/base/globals'
+import type { UserMessageDto } from '@/service/apis/base/globals'
 import dayjs from 'dayjs'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import router from '@/router'
@@ -9,7 +9,7 @@ const toast = useGlobalToast()
 
 const page = ref(1)
 const totalPage = ref(0)
-const modelList = ref<UserMessage[]>([])
+const modelList = ref<UserMessageDto[]>([])
 
 definePage({
   name: 'user-message',
@@ -64,7 +64,7 @@ onLoad(async () => {
 })
 
 const showDetail = ref(false)
-const messageModel = ref<UserMessage>()
+const messageModel = ref<UserMessageDto>()
 const { send: sendGetMessageRequest } = useRequest(
   (id: string) => Webapi_Base.userMessage.getUserMessage({ params: { id } }),
   { immediate: false },

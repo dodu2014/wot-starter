@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { UserWalletWithdrawOrder } from '@/service/apis/base/globals'
+import type { UserWalletWithdrawOrderDto } from '@/service/apis/base/globals'
 import dayjs from 'dayjs'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import router from '@/router'
@@ -10,7 +10,7 @@ const { userInfo } = useUserStore()
 
 const page = ref(1)
 const totalPage = ref(0)
-const modelList = ref<UserWalletWithdrawOrder[]>([])
+const modelList = ref<UserWalletWithdrawOrderDto[]>([])
 
 definePage({
   name: 'user-wallet-withdraw-order-list',

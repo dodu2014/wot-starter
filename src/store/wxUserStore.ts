@@ -1,9 +1,9 @@
-import type { WxUser } from '@/service/apis/weixin/globals'
+import type { WxUserDto } from '@/service/apis/weixin/globals'
 
 export const useWxUserStore = defineStore(
   'wxUserStore',
   () => {
-    const wxUserInfo = ref<WxUser>()
+    const wxUserInfo = ref<WxUserDto>()
 
     const { send: sendOnLoginByCode } = useRequest(
       (code: string) => Webapi_Weixin.wxOpen.onLogin({ params: { code } }),
@@ -12,7 +12,7 @@ export const useWxUserStore = defineStore(
 
     function wxLogin() {
       const { loading, close: hideLoading } = useGlobalLoading()
-      return new Promise<WxUser>((resolve, reject) => {
+      return new Promise<WxUserDto>((resolve, reject) => {
         loading('loading')
         uni.login({
           success: async (res) => {

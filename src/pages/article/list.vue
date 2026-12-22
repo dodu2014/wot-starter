@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Article } from '@/service/apis/base/globals'
+import type { ArticleDto } from '@/service/apis/base/globals'
 import dayjs from 'dayjs'
 import { usePageTitle } from '@/hooks/usePageTitle'
 import router from '@/router'
@@ -9,7 +9,7 @@ const toast = useGlobalToast()
 const num = ref<string>()
 const page = ref(1)
 const totalPage = ref(0)
-const modelList = ref<Article[]>([])
+const modelList = ref<ArticleDto[]>([])
 
 definePage({
   name: 'article-list',

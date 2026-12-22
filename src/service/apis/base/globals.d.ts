@@ -5,11 +5,11 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 基础模块 - version v10.0.13.0
+ * TNT.WebApi 接口文档 | 基础模块 - version v11.0.1.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
+ * TNT.WebApi 项目接口文档, Powered By .NET 11.0.1
  *
- * OpenAPI version: 3.1.1
+ * OpenAPI version: 3.1.2
  *
  * Contact:
  *
@@ -123,87 +123,6 @@ export interface AddressInfo {
   location?: Location;
   addressComponent?: AddressComponent;
 }
-export interface Api_result_of_client_route {
-  /**
-   * 响应编号
-   */
-
-  code?: number | string;
-  /**
-   * 响应消息
-   */
-
-  message?: string;
-  /**
-   * 响应数据 T
-   */
-
-  data?: ClientRoute[] | null;
-  /**
-   * 扩展数据
-   */
-
-  extend?: null;
-  /**
-   * 请求是否返回正确
-   */
-
-  isSuccess?: boolean;
-}
-export interface Api_result_of_menu_tree {
-  /**
-   * 响应编号
-   */
-
-  code?: number | string;
-  /**
-   * 响应消息
-   */
-
-  message?: string;
-  /**
-   * 响应数据 T
-   */
-
-  data?: MenuTree[] | null;
-  /**
-   * 扩展数据
-   */
-
-  extend?: null;
-  /**
-   * 请求是否返回正确
-   */
-
-  isSuccess?: boolean;
-}
-export interface Api_result_of_string {
-  /**
-   * 响应编号
-   */
-
-  code?: number | string;
-  /**
-   * 响应消息
-   */
-
-  message?: string;
-  /**
-   * 响应数据 T
-   */
-
-  data?: string[] | null;
-  /**
-   * 扩展数据
-   */
-
-  extend?: null;
-  /**
-   * 请求是否返回正确
-   */
-
-  isSuccess?: boolean;
-}
 export interface ApiResult {
   /**
    * 响应编号
@@ -312,6 +231,87 @@ export interface ApiResultOfApplicationUser {
 
   message?: string;
   data?: null | ApplicationUser;
+  /**
+   * 扩展数据
+   */
+
+  extend?: null;
+  /**
+   * 请求是否返回正确
+   */
+
+  isSuccess?: boolean;
+}
+export interface ApiResultOfArrayOfClientRoute {
+  /**
+   * 响应编号
+   */
+
+  code?: number | string;
+  /**
+   * 响应消息
+   */
+
+  message?: string;
+  /**
+   * 响应数据 T
+   */
+
+  data?: ClientRoute[] | null;
+  /**
+   * 扩展数据
+   */
+
+  extend?: null;
+  /**
+   * 请求是否返回正确
+   */
+
+  isSuccess?: boolean;
+}
+export interface ApiResultOfArrayOfMenuTree {
+  /**
+   * 响应编号
+   */
+
+  code?: number | string;
+  /**
+   * 响应消息
+   */
+
+  message?: string;
+  /**
+   * 响应数据 T
+   */
+
+  data?: MenuTree[] | null;
+  /**
+   * 扩展数据
+   */
+
+  extend?: null;
+  /**
+   * 请求是否返回正确
+   */
+
+  isSuccess?: boolean;
+}
+export interface ApiResultOfArrayOfstring {
+  /**
+   * 响应编号
+   */
+
+  code?: number | string;
+  /**
+   * 响应消息
+   */
+
+  message?: string;
+  /**
+   * 响应数据 T
+   */
+
+  data?: string[] | null;
   /**
    * 扩展数据
    */
@@ -1064,7 +1064,7 @@ export interface ApplicationRole {
   name?: string | null;
   description?: string;
   rights?: string;
-  rightsList?: string[] | null;
+  rightsList?: string[];
   enabled?: boolean;
   id?: string | null;
   normalizedName?: string | null;
@@ -4359,11 +4359,9 @@ declare global {
        *       name?: string | null
        *       description?: string
        *       rights?: string
-       *       // [params1] start
        *       // [items] start
        *       // [items] end
-       *       // [params1] end
-       *       rightsList?: string[] | null
+       *       rightsList?: string[]
        *       enabled?: boolean
        *       id?: string | null
        *       normalizedName?: string | null
@@ -4443,11 +4441,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -4506,11 +4502,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -4551,11 +4545,9 @@ declare global {
        *   name?: string | null
        *   description?: string
        *   rights?: string
-       *   // [params1] start
        *   // [items] start
        *   // [items] end
-       *   // [params1] end
-       *   rightsList?: string[] | null
+       *   rightsList?: string[]
        *   enabled?: boolean
        *   id?: string | null
        *   normalizedName?: string | null
@@ -4579,11 +4571,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -4618,11 +4608,9 @@ declare global {
        *   name?: string | null
        *   description?: string
        *   rights?: string
-       *   // [params1] start
        *   // [items] start
        *   // [items] end
-       *   // [params1] end
-       *   rightsList?: string[] | null
+       *   rightsList?: string[]
        *   enabled?: boolean
        *   id?: string | null
        *   normalizedName?: string | null
@@ -4646,11 +4634,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -4703,11 +4689,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -4766,11 +4750,9 @@ declare global {
        *     name?: string | null
        *     description?: string
        *     rights?: string
-       *     // [params1] start
        *     // [items] start
        *     // [items] end
-       *     // [params1] end
-       *     rightsList?: string[] | null
+       *     rightsList?: string[]
        *     enabled?: boolean
        *     id?: string | null
        *     normalizedName?: string | null
@@ -7113,7 +7095,7 @@ declare global {
        * ```
        */
       getUserPermission<
-        Config extends Alova2MethodConfig<Api_result_of_client_route> & {
+        Config extends Alova2MethodConfig<ApiResultOfArrayOfClientRoute> & {
           params: {
             /**
              * 用户名称
@@ -7124,7 +7106,7 @@ declare global {
         }
       >(
         config: Config
-      ): Alova2Method<Api_result_of_client_route, 'user.getUserPermission', Config>;
+      ): Alova2Method<ApiResultOfArrayOfClientRoute, 'user.getUserPermission', Config>;
       /**
        * ---
        *
@@ -7236,9 +7218,9 @@ declare global {
        * }
        * ```
        */
-      getUserMenuTree<Config extends Alova2MethodConfig<Api_result_of_menu_tree>>(
+      getUserMenuTree<Config extends Alova2MethodConfig<ApiResultOfArrayOfMenuTree>>(
         config?: Config
-      ): Alova2Method<Api_result_of_menu_tree, 'user.getUserMenuTree', Config>;
+      ): Alova2Method<ApiResultOfArrayOfMenuTree, 'user.getUserMenuTree', Config>;
       /**
        * ---
        *
@@ -7268,9 +7250,9 @@ declare global {
        * }
        * ```
        */
-      getUserAllPages<Config extends Alova2MethodConfig<Api_result_of_string>>(
+      getUserAllPages<Config extends Alova2MethodConfig<ApiResultOfArrayOfstring>>(
         config?: Config
-      ): Alova2Method<Api_result_of_string, 'user.getUserAllPages', Config>;
+      ): Alova2Method<ApiResultOfArrayOfstring, 'user.getUserAllPages', Config>;
       /**
        * ---
        *

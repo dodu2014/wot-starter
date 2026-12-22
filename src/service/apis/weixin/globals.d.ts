@@ -5,11 +5,11 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | 微信模块 - version v10.0.13.0
+ * TNT.WebApi 接口文档 | 微信模块 - version v11.0.1.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
+ * TNT.WebApi 项目接口文档, Powered By .NET 11.0.1
  *
- * OpenAPI version: 3.1.1
+ * OpenAPI version: 3.1.2
  *
  * Contact:
  *
@@ -822,9 +822,9 @@ export interface ButtonGroupBase {
   button?: BaseButton[] | null;
 }
 export interface CancelFundAppMerchantTransferBillResponse {
-  out_bill_no?: string;
-  transfer_bill_no?: string;
-  state?: string;
+  out_bill_no?: string | null;
+  transfer_bill_no?: string | null;
+  state?: string | null;
   update_time?: string;
   code?: string | null;
   message?: string | null;
@@ -836,9 +836,9 @@ export interface ConditionalButtonGroup {
   button?: BaseButton[] | null;
 }
 export interface CreateFundAppMerchantTransferBillResponse {
-  out_bill_no?: string;
-  transfer_bill_no?: string;
-  state?: string;
+  out_bill_no?: string | null;
+  transfer_bill_no?: string | null;
+  state?: string | null;
   create_time?: string;
   fail_reason?: string | null;
   out_authorization_no?: string | null;
@@ -870,17 +870,17 @@ export interface CreatePayOrderRequest {
   attachment?: string;
 }
 export interface CreateRefundDomesticRefundResponse {
-  refund_id?: string;
-  out_refund_no?: string;
-  transaction_id?: string;
-  out_trade_no?: string;
-  channel?: string;
-  user_received_account?: string;
-  funds_account?: string;
-  status?: string;
+  refund_id?: string | null;
+  out_refund_no?: string | null;
+  transaction_id?: string | null;
+  out_trade_no?: string | null;
+  channel?: string | null;
+  user_received_account?: string | null;
+  funds_account?: string | null;
+  status?: string | null;
   success_time?: string;
   create_time?: string;
-  amount?: Amount;
+  amount?: null | Amount;
   promotion_detail?: Promotion[] | null;
   code?: string | null;
   message?: string | null;
@@ -1049,13 +1049,13 @@ export interface GetFreePublishResultJson {
   hints?: null;
 }
 export interface GetFundAppMerchantTransferBillByOutBillNumberResponse {
-  mch_id?: string;
-  appid?: string;
-  out_bill_no?: string;
-  transfer_bill_no?: string;
-  state?: string;
+  mch_id?: string | null;
+  appid?: string | null;
+  out_bill_no?: string | null;
+  transfer_bill_no?: string | null;
+  state?: string | null;
   transfer_amount?: number | string;
-  transfer_remark?: string;
+  transfer_remark?: string | null;
   openid?: string | null;
   user_name?: string | null;
   create_time?: string;
@@ -1093,18 +1093,18 @@ export interface GetNewsResultJson {
   hints?: null;
 }
 export interface GetPayTransactionByOutTradeNumberResponse {
-  mchid?: string;
-  appid?: string;
-  out_trade_no?: string;
+  mchid?: string | null;
+  appid?: string | null;
+  out_trade_no?: string | null;
   transaction_id?: string | null;
-  trade_type?: string;
-  trade_state?: string;
-  trade_state_desc?: string;
+  trade_type?: string | null;
+  trade_state?: string | null;
+  trade_state_desc?: string | null;
   bank_type?: string | null;
   attach?: string | null;
   success_time?: string;
   payer?: null | Payer;
-  amount?: Amount;
+  amount?: null | Amount;
   scene_info?: null | Scene;
   promotion_detail?: Promotion[] | null;
   installment_info?: null | Installment;
@@ -1113,7 +1113,7 @@ export interface GetPayTransactionByOutTradeNumberResponse {
   detail?: object | null;
 }
 export interface GoodsDetail {
-  goods_id?: string;
+  goods_id?: string | null;
   quantity?: number | string;
   unit_price?: number | string;
   discount_amount?: number | string;
@@ -1146,9 +1146,25 @@ export interface MenuFull_RootButton {
 export interface MenuMatchRule {
   tag_id?: string | null;
   group_id?: string | null;
+  /**
+   * @deprecated
+   */
+
   sex?: string | null;
+  /**
+   * @deprecated
+   */
+
   country?: string | null;
+  /**
+   * @deprecated
+   */
+
   province?: string | null;
+  /**
+   * @deprecated
+   */
+
   city?: string | null;
   client_platform_type?: string | null;
   language?: string | null;
@@ -1198,7 +1214,7 @@ export interface PageListOfWxUserMapDto {
   extendData?: null;
 }
 export interface Payer {
-  openid?: string;
+  openid?: string | null;
 }
 export interface PayResponsePackage {
   outTradeNumber: string;
@@ -1215,19 +1231,19 @@ export interface PostModel {
   encodingAESKey?: string | null;
 }
 export interface Promotion {
-  coupon_id?: string;
+  goods_detail?: GoodsDetail[] | null;
+  coupon_id?: string | null;
   name?: string | null;
-  scope?: string;
-  type?: string;
+  scope?: string | null;
+  type?: string | null;
   amount?: number | string;
   stock_id?: string | null;
   wechatpay_contribute?: number | string | null;
   merchant_contribute?: number | string | null;
   other_contribute?: number | string | null;
   currency?: string | null;
-  goods_detail?: GoodsDetail[] | null;
 }
-export type ReturnCode = number;
+export type ReturnCode = null;
 export interface SaveWxUserMapRequest {
   openId: string;
   userId: string;
@@ -1284,7 +1300,7 @@ export interface Watermark {
   dateTimeStamp?: string;
 }
 export interface WxJsonResult {
-  errcode?: number;
+  errcode?: null;
   errorCodeValue?: number | string;
   errmsg?: string | null;
   p2PData?: null;
@@ -1354,7 +1370,7 @@ declare global {
        *       invite_expire_time?: number | string
        *       invite_status?: string | null
        *     }> | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1505,7 +1521,7 @@ declare global {
        *       only_fans_can_comment?: number | string
        *       url?: string | null
        *     }> | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1569,7 +1585,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     media_id?: string | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1638,7 +1654,7 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1700,7 +1716,7 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1759,7 +1775,7 @@ declare global {
        *     type?: "image" | "voice" | "video" | "thumb" | "news"
        *     msg_id?: string | null
        *     msg_data_id?: string | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1816,7 +1832,7 @@ declare global {
        *   // [params2] end
        *   data?: null | {
        *     publish_id?: string | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -1898,7 +1914,7 @@ declare global {
        *           need_open_comment?: number | string
        *           only_fans_can_comment?: number | string
        *         }> | null
-       *         errcode?: number
+       *         errcode?: null
        *         errorCodeValue?: number | string
        *         errmsg?: string | null
        *         p2PData?: null
@@ -1984,7 +2000,7 @@ declare global {
        *       need_open_comment?: number | string
        *       only_fans_can_comment?: number | string
        *     }> | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2059,7 +2075,7 @@ declare global {
        *     // [items] end
        *     // [params1] end
        *     fail_idx?: (number | string)[] | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2117,7 +2133,7 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2282,7 +2298,7 @@ declare global {
        *       need_open_comment?: number | string
        *       only_fans_can_comment?: number | string
        *     }> | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2341,7 +2357,7 @@ declare global {
        *     title?: string | null
        *     description?: string | null
        *     down_url?: string | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2397,7 +2413,7 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2462,9 +2478,13 @@ declare global {
        *       matchrule?: {
        *         tag_id?: string | null
        *         group_id?: string | null
+       *         // [deprecated]
        *         sex?: string | null
+       *         // [deprecated]
        *         country?: string | null
+       *         // [deprecated]
        *         province?: string | null
+       *         // [deprecated]
        *         city?: string | null
        *         client_platform_type?: string | null
        *         language?: string | null
@@ -2478,7 +2498,7 @@ declare global {
        *         name?: string | null
        *       }> | null
        *     }> | null
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2551,9 +2571,13 @@ declare global {
        *     matchrule?: {
        *       tag_id?: string | null
        *       group_id?: string | null
+       *       // [deprecated]
        *       sex?: string | null
+       *       // [deprecated]
        *       country?: string | null
+       *       // [deprecated]
        *       province?: string | null
+       *       // [deprecated]
        *       city?: string | null
        *       client_platform_type?: string | null
        *       language?: string | null
@@ -2595,7 +2619,7 @@ declare global {
        *       sub_button?: MenuFull_RootButton[] | null
        *     }> | null
        *   }> | null
-       *   errcode?: number
+       *   errcode?: null
        *   errorCodeValue?: number | string
        *   errmsg?: string | null
        *   p2PData?: null
@@ -2616,7 +2640,7 @@ declare global {
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     errcode?: number
+       *     errcode?: null
        *     errorCodeValue?: number | string
        *     errmsg?: string | null
        *     p2PData?: null
@@ -2824,59 +2848,6 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
       >(
         config: Config
       ): Alova2Method<null, 'mpService.postMpService', Config>;
-    };
-    oAuth: {
-      /**
-       * ---
-       *
-       * [GET] OAuthScope.snsapi_userinfo 方式获取授权的回调方法
-       *
-       * **path:** /api/Weixin/OAuth/userInfoCallback
-       *
-       * ---
-       *
-       * **Query Parameters**
-       * ```ts
-       * type QueryParameters = {
-       *   // 授权码
-       *   code?: string
-       *   // 状态值
-       *   state?: string
-       *   // 用户最初尝试进入的页面
-       *   returnUrl?: string
-       * }
-       * ```
-       *
-       * ---
-       *
-       * **Response**
-       * ```ts
-       * type Response = null
-       * ```
-       */
-      userInfoCallback<
-        Config extends Alova2MethodConfig<null> & {
-          params: {
-            /**
-             * 授权码
-             */
-
-            code?: string;
-            /**
-             * 状态值
-             */
-
-            state?: string;
-            /**
-             * 用户最初尝试进入的页面
-             */
-
-            returnUrl?: string;
-          };
-        }
-      >(
-        config: Config
-      ): Alova2Method<null, 'oAuth.userInfoCallback', Config>;
     };
     wxOpen: {
       /**
@@ -3594,20 +3565,20 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     mchid?: string
-       *     appid?: string
-       *     out_trade_no?: string
+       *     mchid?: string | null
+       *     appid?: string | null
+       *     out_trade_no?: string | null
        *     transaction_id?: string | null
-       *     trade_type?: string
-       *     trade_state?: string
-       *     trade_state_desc?: string
+       *     trade_type?: string | null
+       *     trade_state?: string | null
+       *     trade_state_desc?: string | null
        *     bank_type?: string | null
        *     attach?: string | null
        *     success_time?: string
        *     payer?: null | {
-       *       openid?: string
+       *       openid?: string | null
        *     }
-       *     amount?: {
+       *     amount?: null | {
        *       total?: number | string
        *       currency?: string | null
        *       payer_total?: number | string | null
@@ -3621,27 +3592,27 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *     // [items] end
        *     // [params1] end
        *     promotion_detail?: Array<{
-       *       coupon_id?: string
+       *       // [params1] start
+       *       // [items] start
+       *       // [items] end
+       *       // [params1] end
+       *       goods_detail?: Array<{
+       *         goods_id?: string | null
+       *         quantity?: number | string
+       *         unit_price?: number | string
+       *         discount_amount?: number | string
+       *         goods_remark?: string | null
+       *       }> | null
+       *       coupon_id?: string | null
        *       name?: string | null
-       *       scope?: string
-       *       type?: string
+       *       scope?: string | null
+       *       type?: string | null
        *       amount?: number | string
        *       stock_id?: string | null
        *       wechatpay_contribute?: number | string | null
        *       merchant_contribute?: number | string | null
        *       other_contribute?: number | string | null
        *       currency?: string | null
-       *       // [params1] start
-       *       // [items] start
-       *       // [items] end
-       *       // [params1] end
-       *       goods_detail?: Array<{
-       *         goods_id?: string
-       *         quantity?: number | string
-       *         unit_price?: number | string
-       *         discount_amount?: number | string
-       *         goods_remark?: string | null
-       *       }> | null
        *     }> | null
        *     installment_info?: null | {
        *       use_subsidy?: boolean
@@ -3699,17 +3670,17 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     refund_id?: string
-       *     out_refund_no?: string
-       *     transaction_id?: string
-       *     out_trade_no?: string
-       *     channel?: string
-       *     user_received_account?: string
-       *     funds_account?: string
-       *     status?: string
+       *     refund_id?: string | null
+       *     out_refund_no?: string | null
+       *     transaction_id?: string | null
+       *     out_trade_no?: string | null
+       *     channel?: string | null
+       *     user_received_account?: string | null
+       *     funds_account?: string | null
+       *     status?: string | null
        *     success_time?: string
        *     create_time?: string
-       *     amount?: {
+       *     amount?: null | {
        *       total?: number | string
        *       currency?: string | null
        *       payer_total?: number | string | null
@@ -3720,27 +3691,27 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *     // [items] end
        *     // [params1] end
        *     promotion_detail?: Array<{
-       *       coupon_id?: string
+       *       // [params1] start
+       *       // [items] start
+       *       // [items] end
+       *       // [params1] end
+       *       goods_detail?: Array<{
+       *         goods_id?: string | null
+       *         quantity?: number | string
+       *         unit_price?: number | string
+       *         discount_amount?: number | string
+       *         goods_remark?: string | null
+       *       }> | null
+       *       coupon_id?: string | null
        *       name?: string | null
-       *       scope?: string
-       *       type?: string
+       *       scope?: string | null
+       *       type?: string | null
        *       amount?: number | string
        *       stock_id?: string | null
        *       wechatpay_contribute?: number | string | null
        *       merchant_contribute?: number | string | null
        *       other_contribute?: number | string | null
        *       currency?: string | null
-       *       // [params1] start
-       *       // [items] start
-       *       // [items] end
-       *       // [params1] end
-       *       goods_detail?: Array<{
-       *         goods_id?: string
-       *         quantity?: number | string
-       *         unit_price?: number | string
-       *         discount_amount?: number | string
-       *         goods_remark?: string | null
-       *       }> | null
        *     }> | null
        *     code?: string | null
        *     message?: string | null
@@ -3794,9 +3765,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     out_bill_no?: string
-       *     transfer_bill_no?: string
-       *     state?: string
+       *     out_bill_no?: string | null
+       *     transfer_bill_no?: string | null
+       *     state?: string | null
        *     create_time?: string
        *     fail_reason?: string | null
        *     out_authorization_no?: string | null
@@ -3850,13 +3821,13 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     mch_id?: string
-       *     appid?: string
-       *     out_bill_no?: string
-       *     transfer_bill_no?: string
-       *     state?: string
+       *     mch_id?: string | null
+       *     appid?: string | null
+       *     out_bill_no?: string | null
+       *     transfer_bill_no?: string | null
+       *     state?: string | null
        *     transfer_amount?: number | string
-       *     transfer_remark?: string
+       *     transfer_remark?: string | null
        *     openid?: string | null
        *     user_name?: string | null
        *     create_time?: string
@@ -3915,9 +3886,9 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        *   // 响应数据 T
        *   // [params2] end
        *   data?: null | {
-       *     out_bill_no?: string
-       *     transfer_bill_no?: string
-       *     state?: string
+       *     out_bill_no?: string | null
+       *     transfer_bill_no?: string | null
+       *     state?: string | null
        *     update_time?: string
        *     code?: string | null
        *     message?: string | null
@@ -3949,6 +3920,7 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
        * **Path Parameters**
        * ```ts
        * type PathParameters = {
+       *   // 商户号
        *   merchant_id: string
        * }
        * ```
@@ -3963,6 +3935,10 @@ v0.8之后的版本可以结合Senparc.Weixin.MP.MvcExtension扩展包，使用W
       merchantTransferNotify<
         Config extends Alova2MethodConfig<null> & {
           pathParams: {
+            /**
+             * 商户号
+             */
+
             merchant_id: string;
           };
         }

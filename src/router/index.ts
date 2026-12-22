@@ -1,21 +1,30 @@
 /// <reference types="@uni-helper/vite-plugin-uni-pages/client" />
+import type { RouteRecordRaw } from '@wot-ui/router'
 import type { RouterExt } from './route'
 import { pages, subPackages } from 'virtual:uni-pages'
 
 // 定义固定路由页面
-export const HOME_PAGE: _LocationUrl = '/pages/index/index'
+export const HOME_PAGE = '/pages/index/index'
 export const LOGIN_PAGE: _LocationUrl = '/pages/login/index'
 
 function generateRoutes() {
-  const routes = pages.map((page) => {
+  const routes: RouteRecordRaw[] = pages.map((page) => {
     const newPath = `/${page.path}`
-    return { ...page, path: newPath }
+    return {
+      ...page,
+      path: newPath,
+      style: page.style as unknown as RouteRecordRaw['style'],
+    }
   })
   if (subPackages && subPackages.length > 0) {
     subPackages.forEach((subPackage) => {
       const subRoutes = subPackage.pages.map((page: any) => {
         const newPath = `/${subPackage.root}/${page.path}`
-        return { ...page, path: newPath }
+        return {
+          ...page,
+          path: newPath,
+          style: page.style as unknown as RouteRecordRaw['style'],
+        }
       })
       routes.push(...subRoutes)
     })

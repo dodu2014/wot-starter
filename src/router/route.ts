@@ -10,13 +10,15 @@ export interface RouteNameLocation extends RouteLocationBase {
 }
 
 // 扩展RoutePathLocation接口，使path支持自定义类型
+export type TabPagePath = '/pages/index/index' | '/pages/my/index'
+
 export interface RoutePathLocation extends RouteLocationBase {
-  path: _LocationUrl
+  path: _LocationUrl | TabPagePath
   query?: Record<string, string | number | undefined>
 }
 
 /** 原始本地路由 */
-export type RouteLocationRaw = _LocationUrl | RouteNameLocation | RoutePathLocation
+export type RouteLocationRaw = _LocationUrl | TabPagePath | RouteNameLocation | RoutePathLocation
 
 // 扩展 Router 接口的方法签名
 type Modify<T, R> = {

@@ -8,6 +8,7 @@
     },
     "types": [
       "@dcloudio/types",
+      "@uni-helper/vite-plugin-uni-pages/client",
       "@mini-types/alipay",
       "miniprogram-api-typings",
       "@uni-helper/uni-types",

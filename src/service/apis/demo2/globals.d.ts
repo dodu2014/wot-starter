@@ -5,11 +5,11 @@
 /* oxlint-disable */
 /* oxcformat-ignore */
 /**
- * TNT.WebApi 接口文档 | Demo 模块 - version v10.0.13.0
+ * TNT.WebApi 接口文档 | Demo 模块 - version v11.0.1.0
  *
- * TNT.WebApi 项目接口文档, Powered By .NET 10.0.13
+ * TNT.WebApi 项目接口文档, Powered By .NET 11.0.1
  *
- * OpenAPI version: 3.1.1
+ * OpenAPI version: 3.1.2
  *
  * Contact:
  *

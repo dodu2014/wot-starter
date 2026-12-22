@@ -28,7 +28,10 @@ Locale.use(i18n.global.locale.value)
 
 uni.setLocale(i18n.global.locale.value)
 
-const originalT = i18n.global.t
+const originalT = i18n.global.t.bind(i18n.global) as (
+  key: string | number,
+  ...args: any[]
+) => string
 i18n.global.t = ((key: string | number, ...args: any[]) => {
   /**
    * 替换字符串中的占位符
